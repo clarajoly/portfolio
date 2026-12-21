@@ -748,7 +748,12 @@
     tl.from('.header', { yPercent: -100, duration: 1, clearProps: 'transform' }, start)
       .to(chars, {
         rotateX: 0, yPercent: 0, autoAlpha: 1, duration: 1.2, stagger: .045,
-        onComplete: function () { safe(function () { initMasthead(chars); }, 'nom'); }
+        onComplete: function () {
+          /* Le nom est arrivé : on retire toute transformation, pour que Safari affiche les lettres comme du texte normal */
+          gsap.set(chars, { clearProps: 'transform' });
+          if (masthead) masthead.classList.add('is-settled');
+          safe(function () { initMasthead(chars); }, 'nom');
+        }
       }, start);
     if (portrait) {
       tl.to(portrait, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 1.1, ease: 'expo.out', clearProps: 'clipPath,transform' }, start + .1)
@@ -764,7 +769,8 @@
     if (!chars.length || !hero) return;
     gsap.matchMedia().add('(min-width: 901px)', function () {
       gsap.to(chars, {
-        yPercent: function (i) { return -(28 + ((i * 47) % 64)); },
+        /* Les cases des lettres sont plus hautes (voir le CSS) : on garde le même mouvement qu'avant */
+        yPercent: function (i) { return -(28 + ((i * 47) % 64)) * .62; },
         rotate: function (i) { return (i % 2 ? 1 : -1) * (3 + (i % 3) * 3); },
         ease: 'none', force3D: false, /* en 2D : évite que Safari dessine les lettres par-dessus la photo */
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .6 }
@@ -773,7 +779,7 @@
     if (!finePointer) return;
     chars.forEach(function (c) {
       var yTo = gsap.quickTo(c, 'y', { duration: .55, ease: 'power3' });
-      c.addEventListener('pointerenter', function () { c.classList.add('is-hot'); yTo(-c.offsetHeight * .12); });
+      c.addEventListener('pointerenter', function () { c.classList.add('is-hot'); yTo(-parseFloat(getComputedStyle(c).fontSize) * .1); });
       c.addEventListener('pointerleave', function () { c.classList.remove('is-hot'); yTo(0); });
     });
   }
@@ -1140,6 +1146,8 @@
     $$('.ticket, .copy').forEach(function (t) { t.classList.add('is-ready'); });
     var fig = $('.hero__figure');
     if (fig) fig.classList.add('is-in');
+    var mast = $('.masthead');
+    if (mast) mast.classList.add('is-settled');
     var wipe = $('.wipe');
     if (wipe) wipe.classList.remove('is-active');
     var caseEl = $('#case');
