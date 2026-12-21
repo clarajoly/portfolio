@@ -757,15 +757,18 @@
     tl.to(bits, { autoAlpha: 1, y: 0, duration: .8, stagger: .07, clearProps: 'transform' }, start + .3);
   }
 
-  /* Le nom après l'arrivée : les lettres s'envolent au défilement et sautillent au survol */
+  /* Le nom après l'arrivée : sur ordinateur, les lettres s'envolent au défilement et sautillent au survol.
+     Sur téléphone et tablette, le nom tient sur deux lignes au-dessus de la photo : il reste immobile, bien lisible. */
   function initMasthead(chars) {
     var hero = $('.hero');
     if (!chars.length || !hero) return;
-    gsap.to(chars, {
-      yPercent: function (i) { return -(28 + ((i * 47) % 64)); },
-      rotate: function (i) { return (i % 2 ? 1 : -1) * (3 + (i % 3) * 3); },
-      ease: 'none',
-      scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .6 }
+    gsap.matchMedia().add('(min-width: 901px)', function () {
+      gsap.to(chars, {
+        yPercent: function (i) { return -(28 + ((i * 47) % 64)); },
+        rotate: function (i) { return (i % 2 ? 1 : -1) * (3 + (i % 3) * 3); },
+        ease: 'none', force3D: false, /* en 2D : évite que Safari dessine les lettres par-dessus la photo */
+        scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: .6 }
+      });
     });
     if (!finePointer) return;
     chars.forEach(function (c) {
