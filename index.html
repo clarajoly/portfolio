@@ -1,1062 +1,843 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<html lang="fr" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Clara Joly Portfolio</title>
-<meta name="description" content="Portfolio de Clara Joly — marketing, communication, community management et événementiel. Étudiante en 4e année à l'EFAP Paris, en alternance chez Astonfly.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Clara Joly · Portfolio">
-<meta property="og:description" content="Recherche une alternance en marketing et communication, dès maintenant et jusqu’en septembre 2028. Étudiante en 4e année à l’EFAP Paris.">
-<meta property="og:url" content="https://clara-joly.vercel.app/">
-<meta property="og:image" content="https://clara-joly.vercel.app/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23CCABAB'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' fill='%232B2224'%3EC%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-/* Layout : une colonne éditoriale de 1180px, sections numérotées comme le sommaire,
-   études de cas en grand (texte + visuels + bouton Regarder à droite). Thème clair unique, choisi. */
-:root{
-  --rose:#CCABAB;          /* couleur signature demandée */
-  --rose-soft:#EFE2E1;
-  --rose-deep:#8A5A5E;     /* texte d'accent lisible sur fond clair */
-  --ink:#2B2224;
-  --ink-soft:#6A5B5D;
-  --ground:#FBF8F6;
-  --paper:#FFFFFF;
-  --line:#E6D8D6;
-  --display:'Gloock', 'Georgia', 'Times New Roman', serif;
-  --body:'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
-  --wrap:1180px;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit}
-[data-go]{cursor:pointer}
-:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px;border-radius:4px}
-h1,h2,h3,h4{margin:0;font-weight:400;text-wrap:balance}
-p{margin:0}
-.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Clara Joly — Communication, événementiel & community management · Portfolio</title>
+  <meta name="description" content="Portfolio de Clara Joly, étudiante en 4ᵉ année à l’EFAP Paris et Community & Event Coordinator chez Astonfly. Recherche une alternance en marketing et communication jusqu’en septembre 2028.">
+  <link rel="canonical" href="https://clara-joly.vercel.app/">
+  <meta name="theme-color" content="#F4EEE6">
 
-/* ---------- navigation ---------- */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(251,248,246,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
-.brand{white-space:nowrap;flex:none;display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:22px;letter-spacing:.2px}
-.brand .dot{width:12px;height:12px;border-radius:50%;background:var(--rose)}
-.nav ul{display:flex;align-items:center;gap:clamp(12px,1.6vw,26px);list-style:none;margin:0;padding:0;flex-wrap:nowrap}
-.nav nav{min-width:0}
-.nav ul a{white-space:nowrap;text-decoration:none;font-size:clamp(13px,1.05vw,14px);font-weight:500;color:var(--ink-soft);transition:color .15s}
-.nav ul a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:14px;border-radius:999px;padding:10px 20px;transition:transform .15s,background .15s,color .15s;white-space:nowrap;border:1.5px solid var(--ink)}
-.btn-rose{background:var(--rose);border-color:var(--rose);color:var(--ink)}
-.btn-rose:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.btn-ink{background:var(--ink);color:var(--paper)}
-.btn-ink:hover{background:var(--rose);border-color:var(--rose);color:var(--ink)}
-.btn-line{background:transparent;color:var(--ink)}
-.btn-line:hover{background:var(--ink);color:var(--paper)}
-.btn svg{width:14px;height:14px;flex:none}
-.nav .btn{flex:none}
-.burger{display:none}
-@media (max-width:860px){
-  .nav .wrap{height:60px;position:relative}
-  .nav .brand{font-size:20px;margin-right:auto}
-  .nav .wrap > .btn{padding:8px 16px;font-size:13px}
-  .burger{display:grid;place-content:center;gap:5px;width:42px;height:42px;margin-left:10px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;flex:none;padding:0}
-  .burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .25s,opacity .2s}
-  .nav.open .burger{background:var(--ink);border-color:var(--ink)}
-  .nav.open .burger span{background:var(--paper)}
-  .nav.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-  .nav.open .burger span:nth-child(2){opacity:0}
-  .nav.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  .nav nav{position:absolute;top:100%;left:0;right:0;background:var(--ground);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(43,34,36,.12);
-    padding:8px clamp(16px,4vw,40px) 16px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility .2s}
-  .nav.open nav{opacity:1;visibility:visible;transform:none}
-  .nav ul{flex-direction:column;align-items:stretch;gap:0;flex-wrap:nowrap}
-  .nav ul li{border-bottom:1px solid var(--line)}
-  .nav ul li:last-child{border-bottom:0}
-  .nav ul a{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;font-family:var(--display);font-size:22px;color:var(--ink)}
-  .nav ul a::after{content:"→";position:static;height:auto;background:none;transform:none;font-family:var(--body);font-size:16px;color:var(--rose-deep)}
-  .nav ul a.active{color:var(--rose-deep)}
-  html{scroll-padding-top:72px}
-}
-@media (max-width:420px){.nav .wrap > .btn{display:none}}
-@media (min-width:861px) and (max-width:1100px){
-  .nav .wrap > .btn{display:none}
-  .nav ul{gap:clamp(10px,1.5vw,20px)}
-  .nav ul a{font-size:13px}
-  .brand{font-size:19px}
-}
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:site_name" content="Clara Joly · Portfolio">
+  <meta property="og:title" content="Clara Joly · Portfolio">
+  <meta property="og:description" content="Du post Instagram au gala de 300 invités. Communication, événementiel et community management : je recherche une alternance jusqu’en septembre 2028.">
+  <meta property="og:url" content="https://clara-joly.vercel.app/">
+  <meta property="og:image" content="https://clara-joly.vercel.app/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Clara Joly dans le hangar d’Astonfly">
+  <meta name="twitter:card" content="summary_large_image">
 
-/* ---------- hero ---------- */
-.marquee{overflow:hidden;border-bottom:1px solid var(--line);padding-block:18px 14px}
-.marquee-track{-webkit-mask-image:none}
-.marquee-track{display:flex;width:max-content;animation:scroll 70s linear infinite;will-change:transform;backface-visibility:hidden}
-.mq-group{display:flex;align-items:center;flex:none}
-.mq-word{font-family:var(--display);font-size:clamp(32px,6vw,84px);line-height:1.2;text-transform:uppercase;color:var(--rose);white-space:nowrap;letter-spacing:.01em}
-.mq-sep{flex:none;width:clamp(10px,1.2vw,16px);height:clamp(10px,1.2vw,16px);border-radius:50%;background:var(--ink);margin-inline:clamp(22px,3vw,48px);font-size:0}
-@keyframes scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-25%,0,0)}}
-@media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
-.hero{padding-block:56px 72px}
-.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
-.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rose-deep)}
-.hero h1{font-family:var(--display);font-size:clamp(64px,11vw,148px);line-height:.9;letter-spacing:-.01em;margin-top:18px}
-.hero .role{margin-top:22px;font-size:clamp(18px,2vw,21px);font-weight:500}
-.hero .role em{font-style:normal;color:var(--rose-deep);white-space:nowrap}
-.hero-side{display:grid;gap:22px}
-.about{font-size:17px;line-height:1.75;color:var(--ink)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.fact{background:var(--paper);padding:16px 16px 18px}
-.fact b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(17px,1.4vw,20px);line-height:1.15;white-space:nowrap}
-.fact span{display:block;margin-top:6px;font-size:12.5px;color:var(--ink-soft);line-height:1.45}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero-cta .btn{padding:13px 24px;font-size:14.5px}
-@media (max-width:600px){.hero-cta{margin-top:22px}.hero-cta .btn{flex:1 1 100%;justify-content:center}}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}}
-@media (max-width:520px){.facts{grid-template-columns:1fr}}
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" as="image" href="assets/img/clara-portrait.png" fetchpriority="high">
 
-/* ---------- sommaire ---------- */
-.toc{background:var(--ink);color:var(--paper);padding-block:64px}
-.toc-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
-.toc h2{font-family:var(--display);font-size:clamp(38px,5vw,56px);line-height:1}
-.toc .eyebrow{color:var(--rose)}
-.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden}
-.toc li{background:var(--ink)}
-.toc a{display:flex;flex-direction:column;justify-content:space-between;gap:26px;height:100%;padding:22px 22px 24px;text-decoration:none;transition:background .2s,color .2s}
-.toc a:hover{background:var(--rose);color:var(--ink)}
-.toc .n{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--rose)}
-.toc a:hover .n{color:var(--ink)}
-.toc .t,.toc .d{display:block}
-.toc .t{font-family:var(--display);font-size:24px;line-height:1.15}
-.toc .d{font-size:13px;opacity:.72;margin-top:4px;line-height:1.45}
-@media (max-width:900px){.toc ol{grid-template-columns:repeat(2,1fr)}}
+  <script>
+    /* Avant l'affichage : thème et langue (évite les flashs) */
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('cj-theme');
+        if (t === 'dark' || t === 'light') d.setAttribute('data-theme', t);
+        if (localStorage.getItem('cj-lang') === 'en') d.lang = 'en';
+      } catch (e) {}
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) {
+        d.classList.add('pre');
+        window.__cjSafety = setTimeout(function () { d.classList.remove('pre'); }, 6000);
+      }
+    })();
+  </script>
 
-
-/* ---------- sections ---------- */
-section.block{padding-block:88px}
-section.block + section.block{border-top:1px solid var(--line)}
-.sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;margin-bottom:48px}
-.sec-head h2{font-family:var(--display);font-size:clamp(44px,6.5vw,84px);line-height:.95;margin-top:12px}
-.sec-head p{max-width:420px;color:var(--ink-soft);font-size:15px}
-@media (max-width:800px){.sec-head{grid-template-columns:1fr}}
-
-/* ---------- à propos ---------- */
-.about-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,80px);align-items:start}
-.portrait{position:relative;aspect-ratio:2/3;width:100%;max-width:420px;margin-bottom:28px}
-.arch,.arch-line{position:absolute;left:0;right:0;top:22%;bottom:0;border-radius:999px 999px 28px 28px}
-.arch{background:var(--rose);overflow:hidden;z-index:1}
-.arch-line{border:1.5px solid var(--ink);transform:translate(16px,16px)}
-.pop{position:absolute;inset:0;z-index:2;clip-path:inset(0 0 72% 0);pointer-events:none}
-.arch img,.pop img{position:absolute;bottom:0;left:50%;width:102%;max-width:none;height:auto;transform:translateX(-50%)}
-.pop img{filter:drop-shadow(0 -2px 10px rgba(43,34,36,.12))}
-.badge{position:absolute;z-index:3;right:-14px;bottom:-22px;width:clamp(104px,11vw,132px);aspect-ratio:1/1;border-radius:50%;background:var(--ink);box-shadow:0 8px 22px rgba(43,34,36,.22)}
-.badge-spin{width:100%;height:100%;animation:spin 26s linear infinite;transform-origin:50% 50%;will-change:transform}
-.badge-spin svg{display:block;width:100%;height:100%}
-.badge-bg{fill:var(--ink)}
-.badge-text{fill:var(--ground);font-family:var(--body);font-size:17px;font-weight:600;letter-spacing:1px}
-.badge-dot{fill:var(--rose)}
-@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.badge-spin{animation:none}}
-.about-text{display:grid;gap:18px;min-width:0}
-.about-text h2{font-family:var(--display);font-size:clamp(40px,5.5vw,68px);line-height:1}
-.motivation{background:var(--rose);border-radius:20px;padding:clamp(22px,3vw,34px);display:grid;gap:14px;justify-items:start}
-.motivation-label{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-.motivation p:not(.motivation-label){font-size:clamp(16.5px,1.6vw,18px);line-height:1.7;color:var(--ink)}
-.motivation strong{font-weight:600}
-.motivation .btn{margin-top:6px}
-.about-lead{font-size:16.5px;line-height:1.7;font-weight:500;margin-top:8px}
-.about-text > p:not(.eyebrow):not(.about-lead){color:var(--ink-soft);max-width:640px}
-.about-facts{margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.about-facts div{background:var(--paper);padding:14px 16px}
-.about-facts dt{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-deep)}
-.about-facts dd{margin:4px 0 0;font-weight:500}
-.portrait{position:sticky;top:calc(88px + env(safe-area-inset-top,0px))}
-@media (max-width:860px){.about-grid{grid-template-columns:1fr}.portrait{max-width:420px;width:calc(100% - 24px);position:relative;top:auto}}
-@media (max-width:480px){.about-facts{grid-template-columns:1fr}}
-
-/* ---------- expériences ---------- */
-.exp-feature{background:var(--rose);border-radius:24px;padding:clamp(24px,4vw,48px);display:grid;gap:34px}
-.exp-top{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start}
-.exp-type{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--paper)}
-.exp-feature h3{font-family:var(--display);font-size:clamp(40px,5.5vw,68px);line-height:1;margin-top:16px}
-.exp-feature .poste{font-size:19px;font-weight:600;margin-top:10px}
-.date{font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:4px}
-.exp-intro{max-width:760px;font-size:17px;line-height:1.7}
-.missions{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.mission{background:var(--ground);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.mission .freq{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--rose-deep)}
-.mission h4{font-family:var(--display);font-size:23px;line-height:1.15}
-.mission p{font-size:14.5px;color:var(--ink-soft);line-height:1.6}
-.mission.wide{grid-column:span 2}
-.exp-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--ink);background:transparent;line-height:1.2}
-@media (max-width:900px){.missions{grid-template-columns:1fr 1fr}.mission.wide{grid-column:span 2}}
-@media (max-width:600px){.missions{grid-template-columns:1fr}.mission.wide{grid-column:auto}.exp-top{grid-template-columns:1fr}}
-
-.exp-list{margin-top:18px;display:grid}
-.exp{display:grid;grid-template-columns:220px 1fr;gap:40px;padding-block:40px;border-bottom:1px solid var(--line)}
-.exp:last-child{border-bottom:0}
-.exp-meta{display:grid;gap:10px;align-content:start}
-.exp-meta .date{padding:0;color:var(--ink)}
-.tag{justify-self:start;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:var(--rose-soft);color:var(--rose-deep)}
-.exp-body{min-width:0;display:grid;gap:16px}
-.exp-body .poste{font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--rose-deep);text-transform:uppercase}
-.exp-body h3{font-family:var(--display);font-size:clamp(30px,3.6vw,40px);line-height:1.05;margin-top:-6px}
-.exp-body > p{max-width:720px;color:var(--ink-soft)}
-.tasks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.tasks li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:14.5px;line-height:1.55;color:var(--ink-soft)}
-.tasks li b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px;font-size:15px}
-@media (max-width:760px){.exp{grid-template-columns:1fr;gap:18px}.exp-meta{grid-auto-flow:column;justify-content:start;align-items:center;gap:14px}}
-
-/* ---------- projets ---------- */
-.project{padding-block:56px;border-top:1px solid var(--line);display:grid;gap:30px}
-.project:first-of-type{border-top:0;padding-top:0}
-.p-head{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:start}
-.p-num{font-family:var(--display);font-size:clamp(46px,6vw,72px);line-height:.85;color:var(--rose)}
-.p-title .tag{margin-bottom:10px;display:inline-block}
-.ctx{margin-top:8px;font-size:14px;font-style:italic;color:var(--rose-deep)}
-.cv-btn{margin-top:22px}
-.p-title h3{font-family:var(--display);font-size:clamp(30px,4vw,48px);line-height:1.02}
-.p-head .btn{margin-top:6px}
-.p-body{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
-.p-body.stack{grid-template-columns:1fr}
-.p-text{background:var(--rose-soft);border-radius:20px;padding:clamp(22px,3vw,34px);display:grid;gap:16px;min-width:0}
-.stats{display:flex;flex-wrap:wrap;gap:10px}
-.stats span{display:flex;align-items:baseline;gap:8px;background:var(--rose);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:600}
-.stats b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
-.p-text h4{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-deep)}
-.p-text p{font-size:16px;line-height:1.72}
-.p-text ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.p-text li{padding-left:22px;position:relative;font-size:15px;line-height:1.55}
-.p-text li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--rose)}
-.p-text.dark{background:var(--ink);color:var(--paper)}
-.p-text.dark h4{color:var(--rose)}
-.gal{display:grid;gap:14px;min-width:0}
-.gal.g3{grid-template-columns:repeat(3,1fr)}
-.shot{margin:0;display:grid;gap:8px;min-width:0}
-.shot button{all:unset;cursor:zoom-in;display:block;border-radius:16px;overflow:hidden;background:var(--rose-soft);position:relative}
-.shot button:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px}
-.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.shot button:hover img{transform:scale(1.03)}
-.shot .zoom{position:absolute;right:12px;bottom:12px;background:rgba(43,34,36,.78);color:var(--paper);font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;opacity:0;transition:opacity .2s}
-.shot button:hover .zoom,.shot button:focus-visible .zoom{opacity:1}
-.shot figcaption{font-size:13px;color:var(--ink-soft)}
-.sq button{aspect-ratio:1/1}
-.nat img{height:auto}
-.gal.film{grid-template-columns:1.7fr 1fr 1fr}
-.gal.film button{height:clamp(260px,34vw,480px)}
-.shot.top img{object-position:50% 20%}
-.p-body.stack .p-text{max-width:none}
-.tall button{aspect-ratio:700/990}
-.contain img{height:auto;object-fit:contain;background:#0B1222}
-.full{grid-column:1/-1}
-.video-card{background:var(--ink);color:var(--paper);border-radius:20px;padding:clamp(24px,3vw,36px);display:grid;gap:18px;align-content:space-between;min-height:320px;text-decoration:none;transition:background .2s}
-.video-card:hover{background:#3a2d30}
-.video-card{position:relative;overflow:hidden;isolation:isolate}
-.vc-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.55;transition:opacity .3s,transform .5s}
-.video-card:hover .vc-thumb{opacity:.7;transform:scale(1.03)}
-.video-stack{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
-.video-stack .video-card{min-height:280px;padding:22px}
-.video-stack .video-card b{font-size:clamp(24px,2.4vw,30px)}
-.video-stack.single{grid-template-columns:1fr}
-.video-stack.single .video-card{min-height:320px}
-.video-card.ig{background:linear-gradient(160deg,var(--rose-deep),var(--ink) 75%)}
-.video-card.ig:hover{background:linear-gradient(160deg,var(--rose-deep),#3a2d30 75%)}
-@media (max-width:420px){.video-stack .video-card{min-height:220px}}
-.video-card .vc-text{text-shadow:0 2px 12px rgba(0,0,0,.4)}
-.video-card .play{width:64px;height:64px;border-radius:50%;background:var(--rose);display:grid;place-items:center}
-.video-card .play svg{width:22px;height:22px;margin-left:3px}
-.video-card b{font-family:var(--display);font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1.1}
-.video-card span{font-size:14px;opacity:.75}
-@media (max-width:860px){.p-body{grid-template-columns:1fr}.p-head{grid-template-columns:auto 1fr}.p-head .btn{grid-column:1/-1;justify-self:start;margin-top:0}}
-@media (max-width:560px){.gal.g3,.gal.film{grid-template-columns:1fr 1fr}.gal.g3 .shot:first-child{grid-column:1/-1}.gal.film button{height:auto;aspect-ratio:3/4}.gal.film .shot:first-child button{aspect-ratio:3/2}}
-
-.band{background:var(--rose-soft)}
-.band .project{border-top-color:var(--line)}
-.band .p-text{background:var(--paper)}
-
-/* ---------- compétences ---------- */
-.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.skill-col{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;gap:22px;align-content:start}
-.skill-col h3{font-family:var(--display);font-size:30px;line-height:1.05;padding-bottom:16px;border-bottom:2px solid var(--rose)}
-.skill{display:grid;gap:4px}
-.skill b{font-weight:600;font-size:15.5px}
-.skill p{font-size:14px;color:var(--ink-soft);line-height:1.55}
-.logos{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.logos i{font-style:normal;font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;background:var(--rose-soft);color:var(--rose-deep)}
-@media (max-width:900px){.skills{grid-template-columns:1fr}}
-
-/* ---------- formation ---------- */
-.edu{display:grid;gap:0;border-top:1px solid var(--ink)}
-.edu-row{display:grid;grid-template-columns:170px 1fr auto;gap:28px;padding-block:28px;border-bottom:1px solid var(--line);align-items:baseline}
-.edu-row .yr{font-family:var(--display);font-size:26px;font-variant-numeric:tabular-nums}
-.edu-row h3{font-family:var(--display);font-size:clamp(24px,2.8vw,32px);line-height:1.1}
-.edu-row p{color:var(--ink-soft);margin-top:6px}
-.edu-row .lvl{font-size:13px;font-weight:600;color:var(--rose-deep);white-space:nowrap}
-.edu-row.now{background:linear-gradient(90deg,var(--rose-soft),transparent 70%)}
-.edu-row.now .yr{padding-left:14px}
-@media (max-width:700px){.edu-row{grid-template-columns:1fr;gap:6px}.edu-row.now .yr{padding-left:0}.edu-row.now{padding-inline:12px}}
-
-/* ---------- langues / intérêts ---------- */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.panel{border-radius:20px;padding:clamp(24px,3vw,36px);display:grid;gap:20px;align-content:start}
-.panel h3{font-family:var(--display);font-size:34px;line-height:1}
-.panel.rose{background:var(--rose)}
-.panel.ink{background:var(--ink);color:var(--paper)}
-.lang{display:grid;gap:8px}
-.lang-top{display:flex;justify-content:space-between;gap:12px;font-weight:600}
-.lang-top span:last-child{font-weight:500}
-.bar{height:6px;border-radius:999px;background:rgba(43,34,36,.16);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ink);border-radius:999px}
-.lang small{font-size:13px;opacity:.8}
-.ints{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.int{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:background .2s,transform .2s,border-color .2s;min-width:0}
-.int:hover{background:var(--rose);border-color:var(--rose);color:var(--ink);transform:translateY(-2px)}
-.int-ico{flex:none;width:42px;height:42px;border-radius:50%;background:var(--rose);color:var(--ink);display:grid;place-items:center;transition:background .2s,color .2s}
-.int:hover .int-ico{background:var(--ink);color:var(--rose)}
-.int-ico svg{width:20px;height:20px}
-.int-name{font-family:var(--display);font-size:clamp(15px,1.35vw,19px);line-height:1.1;white-space:nowrap}
-.int.wide{grid-column:1/-1;padding-block:18px}
-.int.wide .int-ico{width:52px;height:52px}
-.int.wide .int-ico svg{width:24px;height:24px}
-.int.wide .int-name{font-size:clamp(24px,2.4vw,30px)}
-@media (max-width:520px){.int{padding:10px;gap:8px}.int-ico{width:32px;height:32px}.int-ico svg{width:16px;height:16px}.int-name{font-size:14.5px}}
-.panel.ink .chip{border-color:rgba(255,255,255,.35);font-size:14px;padding:9px 16px}
-@media (max-width:760px){.two{grid-template-columns:1fr}}
-
-/* ---------- contact ---------- */
-.contact{background:var(--rose);padding-block:80px 40px}
-.contact .eyebrow{color:var(--ink);margin-bottom:14px}
-.contact .lead{font-size:clamp(17px,2vw,20px);max-width:620px;margin-bottom:48px}
-.contact-grid{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;padding-top:40px;border-top:1.5px solid var(--ink)}
-.contact .name{font-family:var(--display);font-size:clamp(72px,12vw,160px);line-height:.85}
-.coords{display:grid;gap:8px;margin-top:24px}
-.coords a{font-size:clamp(18px,2vw,22px);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:10px;width:fit-content;border-bottom:1.5px solid transparent}
-.coords a:hover{border-bottom-color:var(--ink)}
-.coords svg{width:18px;height:18px;flex:none}
-.school{text-align:right;display:grid;gap:6px}
-.school b{font-family:var(--display);font-weight:400;font-size:clamp(40px,5vw,60px);line-height:1}
-.school span{font-size:15px}
-.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:64px;font-size:13px;color:var(--ink)}
-.legal a{text-decoration:none;font-weight:600}
-@media (max-width:760px){.contact-grid{grid-template-columns:1fr}.school{text-align:left}}
-
-/* ---------- frise ---------- */
-.exp-list{position:relative}
-.exp-list::before{content:"";position:absolute;left:7px;top:46px;bottom:46px;width:2px;background:linear-gradient(var(--rose),var(--rose-soft))}
-.exp-meta{position:relative;padding-left:36px}
-.exp-meta::before{content:"";position:absolute;left:0;top:3px;width:16px;height:16px;border-radius:50%;background:var(--ground);border:3px solid var(--rose);box-sizing:border-box;transition:background .3s}
-.exp:hover .exp-meta::before{background:var(--rose)}
-.exp-list-label{display:flex;align-items:center;gap:12px;margin-top:40px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-deep)}
-.exp-list-label::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--rose)}
-@media (max-width:760px){
-  .exp-list::before{top:44px;bottom:40px;left:7px}
-  .exp{position:relative;padding-left:32px;gap:12px}
-  .exp-meta{padding-left:0;position:static;flex-wrap:wrap}
-  .exp-meta::before{top:44px;left:0}
-  .exp-list-label{margin-top:32px}
-}
-@media (max-width:600px){
-  .toc{padding-block:48px}
-  .toc-head{margin-bottom:20px}
-  .toc ol{grid-template-columns:1fr 1fr}
-  .toc a{gap:8px;padding:16px 14px}
-  .toc .t{font-size:19px}
-  .toc .d{display:none}
-}
-
-/* ---------- menu actif ---------- */
-.nav ul a{position:relative;padding-block:6px}
-.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
-.nav ul a.active{color:var(--ink)}
-.nav ul a.active::after{transform:scaleX(1)}
-
-/* ---------- apparitions ---------- */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-
-/* ---------- mobile allégé ---------- */
-.skill-tabs{display:none}
-@media (max-width:600px){
-  section.block{padding-block:52px}
-  .sec-head{margin-bottom:26px;gap:12px}
-  .sec-head p{font-size:14px}
-  .hero{padding-block:32px 44px}
-  .hero .about{display:none}
-  .hero-side{gap:18px}
-  .exp-feature{padding:22px 18px;gap:20px;border-radius:20px}
-  .exp-intro{font-size:15.5px}
-  .missions{gap:8px}
-  .mission{padding:14px 16px;gap:4px;border-radius:12px}
-  .mission h4{font-size:18px}
-  .mission p{font-size:13.5px}
-  .exp{padding-block:26px}
-  .exp-body{gap:8px}
-  .exp-body > p{font-size:14.5px}
-  .tasks{display:grid;gap:8px;grid-template-columns:1fr}
-  .tasks li{background:none;border:0;border-radius:0;padding:0 0 0 18px;position:relative;font-size:14px}
-  .tasks li::before{content:"";position:absolute;left:2px;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--rose)}
-  .tasks li b{display:inline;font-size:14px;margin:0}
-  .tasks li b::after{content:" : "}
-  .project{padding-block:32px;gap:18px}
-  .p-body{gap:16px}
-  .p-text{padding:20px 18px;gap:12px}
-  .p-text p{font-size:15px}
-  .p-text li{font-size:14px}
-  .skill-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
-  .skill-tabs button{flex:none;font:inherit;font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:999px;border:1px solid var(--rose);background:var(--paper);color:var(--rose-deep);cursor:pointer}
-  .skill-tabs button[aria-selected="true"]{background:var(--rose);color:var(--ink)}
-  .skills .skill-col{display:none}
-  .skills[data-tab="0"] .skill-col:nth-child(1),.skills[data-tab="1"] .skill-col:nth-child(2),.skills[data-tab="2"] .skill-col:nth-child(3){display:grid}
-  .skill-col{padding:22px 18px;gap:16px}
-  .skill-col h3{font-size:24px;padding-bottom:12px}
-  .edu-row{padding-block:18px}
-  .panel{padding:22px 18px;gap:16px}
-  .panel h3{font-size:28px}
-  .contact{padding-block:56px 32px}
-  .contact .lead{margin-bottom:32px}
-  .contact-grid{padding-top:28px;gap:28px}
-  .legal{margin-top:40px}
-}
-
-/* ---------- lightbox ---------- */
-.lb[hidden]{display:none}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(24,18,20,.92);display:grid;grid-template-rows:1fr auto;padding:clamp(16px,4vw,48px);gap:14px}
-.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;border-radius:8px;align-self:center;justify-self:center;min-height:0}
-.lb p{color:#F3ECEA;text-align:center;font-size:14px}
-.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
-.lb-nav:hover{background:var(--rose);color:var(--ink)}
-.lb-nav svg{width:22px;height:22px}
-.lb-prev{left:clamp(8px,2vw,24px)}.lb-next{right:clamp(8px,2vw,24px)}
-.lb-count{color:#cfc3c1;font-size:12.5px;letter-spacing:.1em;text-align:center}
-@media (max-width:600px){.lb-nav{top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:none;width:44px;height:44px}}
-.lb-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--rose);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
-.to-top[hidden]{display:none}
-.to-top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;height:40px;padding-inline:12px 16px;border-radius:999px;background:var(--paper);color:var(--rose-deep);border:1.5px solid var(--rose);display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(138,90,94,.18);transition:background .2s,color .2s}
-.to-top svg{width:14px;height:14px}
-.to-top:hover,.to-top:focus-visible{background:var(--rose);color:var(--ink)}
-</style>
-
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Clara Joly",
+    "url": "https://clara-joly.vercel.app/",
+    "image": "https://clara-joly.vercel.app/assets/img/clara-portrait.png",
+    "jobTitle": "Community and Event Coordinator",
+    "worksFor": { "@type": "Organization", "name": "Astonfly" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "EFAP Paris" },
+      { "@type": "CollegeOrUniversity", "name": "Université Paris Cité" }
+    ],
+    "address": { "@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR" },
+    "knowsLanguage": ["fr", "en", "es"],
+    "sameAs": ["https://www.linkedin.com/in/clara-joly-"]
+  }
+  </script>
 </head>
+
 <body>
-<header class="nav" id="top">
-  <div class="wrap">
-    <a class="brand" data-go="top" role="link" tabindex="0"><span class="dot" aria-hidden="true"></span>Clara Joly</a>
-    <nav id="main-nav" aria-label="Navigation principale">
+  <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+
+  <!-- Motif décoratif façon QR code des coupons-réponse (il ne code rien) -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="qr" viewBox="0 0 21 21"><path d="M0 0h7v1h-7zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h3v1h-3zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h1v1h-1zM14 3h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h2v1h-2zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h2v1h-2zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h7v1h-7zM8 7h1v1h-1zM10 7h1v1h-1zM5 8h2v1h-2zM8 8h1v1h-1zM10 8h6v1h-6zM17 8h1v1h-1zM19 8h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM12 9h3v1h-3zM17 9h1v1h-1zM20 9h1v1h-1zM1 10h9v1h-9zM11 10h2v1h-2zM14 10h3v1h-3zM18 10h1v1h-1zM20 10h1v1h-1zM1 11h1v1h-1zM7 11h1v1h-1zM11 11h5v1h-5zM18 11h3v1h-3zM0 12h5v1h-5zM6 12h3v1h-3zM11 12h2v1h-2zM14 12h3v1h-3zM8 13h2v1h-2zM11 13h2v1h-2zM16 13h1v1h-1zM19 13h1v1h-1zM0 14h7v1h-7zM10 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM9 15h3v1h-3zM13 15h1v1h-1zM19 15h1v1h-1zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM8 16h2v1h-2zM11 16h1v1h-1zM13 16h1v1h-1zM15 16h3v1h-3zM20 16h1v1h-1zM0 17h1v1h-1zM2 17h3v1h-3zM6 17h1v1h-1zM11 17h1v1h-1zM14 17h1v1h-1zM16 17h2v1h-2zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h2v1h-2zM11 18h1v1h-1zM13 18h1v1h-1zM16 18h2v1h-2zM19 18h2v1h-2zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h2v1h-2zM11 19h1v1h-1zM16 19h2v1h-2zM0 20h7v1h-7zM10 20h3v1h-3zM14 20h2v1h-2zM18 20h1v1h-1z"/></symbol>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="spotlight" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- En-tête -->
+  <header class="header">
+    <a class="brand" href="#top" aria-label="Clara Joly, retour en haut de page" data-i18n-attr="aria-label:brand.aria">
+      <span class="brand__mono" aria-hidden="true">C<em>J</em></span>
+      <span class="brand__name">Clara Joly</span>
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.aria">
       <ul>
-        <li><a data-go="a-propos" role="link" tabindex="0">À propos</a></li>
-        <li><a data-go="experiences" role="link" tabindex="0">Expériences</a></li>
-        <li><a data-go="projets-pro" role="link" tabindex="0">Projets professionnels</a></li>
-        <li><a data-go="projets-efap" role="link" tabindex="0">Projets EFAP</a></li>
-        <li><a data-go="competences" role="link" tabindex="0">Compétences</a></li>
-        <li><a data-go="formation" role="link" tabindex="0">Formation</a></li>
+        <li><a href="#edito"><span class="roll"><span data-i18n="nav.about">À propos</span></span></a></li>
+        <li><a href="#parcours"><span class="roll"><span data-i18n="nav.journey">Parcours</span></span></a></li>
+        <li><a href="#dossiers"><span class="roll"><span data-i18n="nav.projects">Projets</span></span></a></li>
+        <li><a href="#savoir-faire"><span class="roll"><span data-i18n="nav.skills">Savoir-faire</span></span></a></li>
+        <li><a href="#contact"><span class="roll"><span data-i18n="nav.contact">Contact</span></span></a></li>
       </ul>
     </nav>
-    <a class="btn btn-rose" data-go="contact" role="link" tabindex="0">Me contacter</a>
-    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
-  </div>
-</header>
 
-<main>
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track"><div class="mq-group"><span class="mq-word">Marketing</span><span class="mq-sep"></span><span class="mq-word">Communication</span><span class="mq-sep"></span><span class="mq-word">Digital</span><span class="mq-sep"></span><span class="mq-word">Événementiel</span><span class="mq-sep"></span></div><div class="mq-group"><span class="mq-word">Marketing</span><span class="mq-sep"></span><span class="mq-word">Communication</span><span class="mq-sep"></span><span class="mq-word">Digital</span><span class="mq-sep"></span><span class="mq-word">Événementiel</span><span class="mq-sep"></span></div><div class="mq-group"><span class="mq-word">Marketing</span><span class="mq-sep"></span><span class="mq-word">Communication</span><span class="mq-sep"></span><span class="mq-word">Digital</span><span class="mq-sep"></span><span class="mq-word">Événementiel</span><span class="mq-sep"></span></div><div class="mq-group"><span class="mq-word">Marketing</span><span class="mq-sep"></span><span class="mq-word">Communication</span><span class="mq-sep"></span><span class="mq-word">Digital</span><span class="mq-sep"></span><span class="mq-word">Événementiel</span><span class="mq-sep"></span></div></div>
-</div>
+    <div class="header__tools">
+      <button class="lang-toggle" type="button" aria-label="Version anglaise (English)" data-i18n-attr="aria-label:lang.aria">
+        <span data-lang="fr">FR</span><span data-lang="en">EN</span>
+      </button>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Mode Backstage (sombre)" data-i18n-attr="aria-label:theme.aria">
+        <span class="theme-toggle__icon" aria-hidden="true"></span>
+        <span class="theme-toggle__label theme-toggle__label--light" data-i18n="theme.toDark">Backstage</span>
+        <span class="theme-toggle__label theme-toggle__label--dark" data-i18n="theme.toLight">Édition</span>
+      </button>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
 
-<section class="hero" id="accueil">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">Portfolio · Marketing &amp; Communication</p>
-      <h1>Clara<br>Joly</h1>
-      <p class="role">Recherche une alternance en marketing &amp; communication <br><em>Jusqu’en septembre 2028</em></p>
-      <div class="hero-cta">
-        <a class="btn btn-ink" href="CV-Clara-Joly.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger mon CV</a>
-        <a class="btn btn-line" data-go="projets-pro" role="link" tabindex="0">Voir mes projets <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+  <!-- Menu téléphone et tablette (bouton à 3 barres) -->
+  <div class="menu" id="menu" hidden>
+    <ul>
+      <li><a href="#edito" data-i18n="nav.about">À propos</a></li>
+      <li><a href="#parcours" data-i18n="nav.journey">Parcours</a></li>
+      <li><a href="#dossiers" data-i18n="nav.projects">Projets</a></li>
+      <li><a href="#savoir-faire" data-i18n="nav.skills">Savoir-faire</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+    <div class="menu__bottom">
+      <div class="menu__tools">
+        <button class="lang-toggle" type="button" aria-label="Version anglaise (English)" data-i18n-attr="aria-label:lang.aria">
+          <span data-lang="fr">FR</span><span data-lang="en">EN</span>
+        </button>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Mode Backstage (sombre)" data-i18n-attr="aria-label:theme.aria">
+          <span class="theme-toggle__icon" aria-hidden="true"></span>
+          <span class="theme-toggle__label theme-toggle__label--light" data-i18n="theme.toDark">Backstage</span>
+          <span class="theme-toggle__label theme-toggle__label--dark" data-i18n="theme.toLight">Édition</span>
+        </button>
       </div>
-    </div>
-    <div class="hero-side">
-      <p class="about">Étudiante de 21 ans en 4ᵉ année à l’EFAP Paris en Communication &amp; Marketing, je suis actuellement en alternance et souhaite poursuivre mon parcours en marketing et communication jusqu’en septembre 2028.</p>
-      <div class="facts">
-        <div class="fact"><b>Dès maintenant</b><span>Disponible pour démarrer</span></div>
-        <div class="fact"><b>3 sem. / 1 sem.</b><span>Rythme entreprise / école</span></div>
-        <div class="fact"><b>Sept. 2028</b><span>Fin de l’alternance recherchée</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="toc" id="sommaire" aria-labelledby="toc-title">
-  <div class="wrap">
-    <div class="toc-head">
-      <div><p class="eyebrow">Navigation</p><h2 id="toc-title">Sommaire</h2></div>
-    </div>
-    <ol>
-      <li><a data-go="a-propos" role="link" tabindex="0"><span class="n">01</span><span><span class="t">À propos</span><span class="d">Qui je suis, mon parcours, mes objectifs</span></span></a></li>
-      <li><a data-go="experiences" role="link" tabindex="0"><span class="n">02</span><span><span class="t">Expériences</span><span class="d">Astonfly, Clair Group, Jourdan, ASCORA</span></span></a></li>
-      <li><a data-go="projets-pro" role="link" tabindex="0"><span class="n">03</span><span><span class="t">Projets professionnels</span><span class="d">Réseaux sociaux, film, cérémonies, gala</span></span></a></li>
-      <li><a data-go="projets-efap" role="link" tabindex="0"><span class="n">04</span><span><span class="t">Projets EFAP</span><span class="d">Be Nuts, refonte UI/UX, CV vidéo</span></span></a></li>
-      <li><a data-go="competences" role="link" tabindex="0"><span class="n">05</span><span><span class="t">Compétences</span><span class="d">Événementiel, communication, outils</span></span></a></li>
-      <li><a data-go="formation" role="link" tabindex="0"><span class="n">06</span><span><span class="t">Formation</span><span class="d">De l’EFAP au brevet des collèges</span></span></a></li>
-      <li><a data-go="langues" role="link" tabindex="0"><span class="n">07</span><span><span class="t">Langues &amp; intérêts</span><span class="d">Anglais B2-C1, espagnol, passions</span></span></a></li>
-      <li><a data-go="contact" role="link" tabindex="0"><span class="n">08</span><span><span class="t">Contact</span><span class="d">Téléphone, e-mail et LinkedIn</span></span></a></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ================= À PROPOS ================= -->
-<section class="block about-sec" id="a-propos">
-  <div class="wrap about-grid">
-    <div class="portrait">
-      <span class="arch-line" aria-hidden="true"></span>
-      <span class="arch"><img src="images/portrait.png" alt="Portrait de Clara Joly"></span>
-      <span class="pop" aria-hidden="true"><img src="images/portrait.png" alt=""></span>
-      <div class="badge" aria-hidden="true"><div class="badge-spin"><svg viewBox="0 0 200 200" width="200" height="200">
-        <defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
-        <circle cx="100" cy="100" r="98" class="badge-bg"/>
-        <text class="badge-text"><textPath href="#circ" textLength="462">RECHERCHE ALTERNANCE · SEPT. 2028 · </textPath></text>
-        <circle cx="100" cy="100" r="9" class="badge-dot"/>
-      </svg></div></div>
-    </div>
-    <div class="about-text">
-      <p class="eyebrow">01 · À propos</p>
-      <h2>Enchantée, je suis Clara</h2>
-      <div class="motivation">
-        <p class="motivation-label">Pourquoi je recherche une nouvelle alternance</p>
-        <p>Je recherche une <strong>alternance jusqu’en septembre 2028</strong> pour vivre une nouvelle aventure professionnelle. Mes stages et mon alternance actuelle m’ont énormément appris : créer des contenus et animer des réseaux sociaux, gérer un projet digital, organiser des événements de A à Z et communiquer auprès d’une communauté.</p>
-        <p>Aujourd’hui, j’ai envie d’aller plus loin : découvrir <strong>un nouveau secteur, de nouvelles missions et un nouveau cadre de travail</strong>, au sein d’une équipe avec laquelle je pourrai continuer à évoluer. Mon ambition me pousse à me dépasser et à me challenger, pour mettre mes compétences au service de nouveaux projets.</p>
-        <p>C’est cette motivation qui m’amène à tenter ma chance ailleurs. J’espère avoir l’occasion d’échanger prochainement avec vous au sujet de ma candidature.</p>
-        <a class="btn btn-ink" data-go="contact" role="link" tabindex="0">Échanger avec moi
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <p class="about-lead">Étudiante de 21 ans en 4ᵉ année à l’EFAP Paris en Communication &amp; Marketing, je suis actuellement en alternance et souhaite poursuivre mon parcours en marketing et communication jusqu’en septembre 2028.</p>
-      <p>Après une première année de licence en Sciences Économiques et Sociales à l’Université Paris Cité, j’ai rejoint l’EFAP en 2023. En parallèle, mes stages chez Jourdan puis Clair Group m’ont fait découvrir la communication digitale, la création de contenus et l’organisation de salons et de portes ouvertes.</p>
-      <p>Depuis août 2026, je suis Community and Event Coordinator chez Astonfly, école de pilotage : j’y organise les cérémonies, le gala, les rentrées et les événements de la vie étudiante, et je pilote la refonte de la plateforme carrière Astonjob.</p>
-      <dl class="about-facts">
-        <div><dt>École</dt><dd>EFAP Paris · 4ᵉ année</dd></div>
-        <div><dt>Alternance actuelle</dt><dd>Astonfly</dd></div>
-        <div><dt>Objectif</dt><dd>Alternance en marketing &amp; communication, jusqu’en sept. 2028</dd></div>
-        <div><dt>Langues</dt><dd>Français, anglais B2-C1, espagnol A2</dd></div>
-      </dl>
+      <p class="menu__foot mono"><a href="mailto:cjoly9@icloud.com">cjoly9@icloud.com</a></p>
     </div>
   </div>
-</section>
 
-<!-- ================= EXPÉRIENCES ================= -->
-<section class="block" id="experiences">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">02 · Parcours professionnel</p><h2>Expériences</h2></div>
-      <p>Du marketing digital à l’événementiel : chaque expérience m’a appris à créer, communiquer et organiser.</p>
-    </div>
+  <main id="main">
 
-    <article class="exp-feature">
-      <div class="exp-top">
-        <div>
-          <span class="exp-type">Alternance</span>
-          <h3>Astonfly</h3>
-          <p class="poste">Community and Event Coordinator</p>
-        </div>
-        <p class="date">août 2026 – aujourd’hui</p>
+    <!-- ============ LA UNE ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__dateline mono" data-hero>
+        <span data-i18n="issue">N°04 — Édition 2026</span>
+        <span class="hero__dateline-mid">Portfolio</span>
+        <span class="hero__dateline-place">Paris, France</span>
+        <a class="hero__dateline-status" href="#contact"><span class="status__dot" aria-hidden="true"></span><span data-i18n="avail.short">Disponible</span></a>
       </div>
-      <p class="exp-intro">Au sein d’Astonfly, école de pilotage, mon poste est à la croisée du community management, du projet digital et de l’événementiel : j’anime la communauté des élèves, des pilotes et des Alumni, je pilote la refonte de la plateforme carrière Astonjob et je coordonne les événements qui rythment l’année.</p>
-      <div class="missions">
-        <div class="mission wide">
-          <span class="freq">Projet digital</span>
-          <h4>Plateforme carrière Astonjob</h4>
-          <p>Piloter la refonte et assurer la gestion quotidienne d’Astonjob, la plateforme carrière dédiée aux pilotes et aux Alumni Astonfly : réflexion sur l’expérience utilisateur, mise à jour des contenus et suivi de la plateforme.</p>
-        </div>
-        <div class="mission">
-          <span class="freq">Vie étudiante</span>
-          <h4>Afterworks, masterclasses &amp; podcast</h4>
-          <p>Organiser les événements de la vie étudiante et améliorer leur déroulement au fil des éditions.</p>
-        </div>
-        <div class="mission">
-          <span class="freq">4 fois par an</span>
-          <h4>Cérémonie de remise des ailes</h4>
-          <p>Piloter la cérémonie de bout en bout, de l’envoi des invitations à la coordination du jour J.</p>
-        </div>
-        <div class="mission">
-          <span class="freq">2 fois par an · annuel</span>
-          <h4>Remise des diplômes &amp; gala</h4>
-          <p>Organiser la remise des diplômes et le gala annuel, du choix du lieu jusqu’à la gestion des inscriptions.</p>
-        </div>
-        <div class="mission">
-          <span class="freq">4 rentrées par an</span>
-          <h4>Rentrées des élèves</h4>
-          <p>Accompagner chaque rentrée : accueil des élèves, communication, semaine d’intégration et logistique. La rentrée de septembre, la plus importante, accueille 60 élèves.</p>
+
+      <h1 class="masthead" id="hero-title"><span class="masthead__word">Clara</span> <span class="masthead__word">Joly</span></h1>
+
+      <div class="hero__stage">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="hero__figure">
+          <img class="hero__portrait" src="assets/img/clara-portrait.png" width="533" height="800" alt="Portrait de Clara Joly" data-i18n-attr="alt:hero.alt" fetchpriority="high">
         </div>
       </div>
-      <div class="exp-foot">
-        <div class="chips">
-          <span class="chip">Community management</span><span class="chip">Projet digital &amp; UX</span><span class="chip">Communication</span><span class="chip">Organisation d’événements</span><span class="chip">Coordination de prestataires</span>
-        </div>
-        <a class="btn btn-ink" data-go="projets-pro" role="link" tabindex="0">Voir les projets associés
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </article>
 
-    <p class="exp-list-label">Parcours précédent</p>
-    <div class="exp-list">
-      <article class="exp">
-        <div class="exp-meta"><p class="date">juin – juillet 2026</p><span class="tag">Emploi saisonnier</span></div>
-        <div class="exp-body">
-          <p class="poste">Assistante administrative</p>
-          <h3>ASCORA</h3>
-          <p>Un poste en back-office qui demande rigueur et fiabilité : le suivi des dossiers clients et la mise à jour des données au quotidien.</p>
-          <ul class="tasks">
-            <li><b>Gestion des sinistres clients</b>Suivi et traitement des dossiers de sinistres des clients.</li>
-            <li><b>Tri et classement des contrats</b>Organisation des contrats pour un accès rapide et fiable.</li>
-            <li><b>Mise à jour des fiches clients</b>Saisie et actualisation des informations clients sur le logiciel ADHOC.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="exp">
-        <div class="exp-meta"><p class="date">septembre – décembre 2025</p><span class="tag">Stage</span></div>
-        <div class="exp-body">
-          <p class="poste">Assistante Communication &amp; Marketing</p>
-          <h3>Clair Group</h3>
-          <p>Un stage tourné vers le marketing digital : gestion des réseaux sociaux, création de contenus photo et vidéo, et organisation de salons et de portes ouvertes.</p>
-          <ul class="tasks">
-            <li><b>Réseaux sociaux</b>Gestion des comptes et publication des contenus.</li>
-            <li><b>Contenus photo &amp; vidéo</b>Couverture des événements en photo et en vidéo pour alimenter la communication.</li>
-            <li><b>Salons &amp; portes ouvertes</b>Participation à l’organisation des salons et des journées portes ouvertes.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="exp">
-        <div class="exp-meta"><p class="date">janvier – mars 2025</p><span class="tag">Stage</span></div>
-        <div class="exp-body">
-          <p class="poste">Assistante Communication &amp; Marketing</p>
-          <h3>Clair Group</h3>
-          <p>Premier stage chez Clair Group, centré sur la communication interne et la production de contenu vidéo.</p>
-          <ul class="tasks">
-            <li><b>Communication RH</b>Réalisation de supports de communication liés aux ressources humaines.</li>
-            <li><b>Tournage vidéo</b>Participation à l’organisation d’un tournage vidéo et présence sur le plateau.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="exp">
-        <div class="exp-meta"><p class="date">avril – mai 2024</p><span class="tag">Stage</span></div>
-        <div class="exp-body">
-          <p class="poste">Assistante Communication</p>
-          <h3>Jourdan</h3>
-          <p>Une première expérience en communication, entre animation des réseaux sociaux et création graphique.</p>
-          <ul class="tasks">
-            <li><b>Gestion des réseaux sociaux</b>Création et publication de contenus sur les réseaux de l’entreprise.</li>
-            <li><b>Création d’affiches</b>Conception de visuels et d’affiches de communication.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="exp">
-        <div class="exp-meta"><p class="date">juin – juillet 2023</p><span class="tag">Emploi saisonnier</span></div>
-        <div class="exp-body">
-          <p class="poste">Assistante administrative</p>
-          <h3>ASCORA</h3>
-          <p>Ma première expérience professionnelle, qui m’a appris les bases de l’organisation et du classement documentaire.</p>
-          <ul class="tasks">
-            <li><b>Tri, classement &amp; archivage</b>Traitement et archivage des documents de l’entreprise.</li>
-            <li><b>Organisation des dossiers</b>Structuration des dossiers pour faciliter leur suivi.</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PROJETS PROFESSIONNELS ================= -->
-<section class="block band" id="projets-pro">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">03 · Sur le terrain</p><h2>Projets professionnels</h2></div>
-      <p>Des contenus marketing et des événements menés pour Astonfly, pendant mon stage chez Clair Group puis mon alternance. Cliquez sur une image pour l’agrandir et sur « Regarder » pour voir la vidéo.</p>
-    </div>
-
-    <article class="project">
-      <div class="p-head">
-        <span class="p-num">01</span>
-        <div class="p-title"><span class="tag">Clair Group · Réseaux sociaux</span><h3>Contenus vidéo pour les réseaux sociaux</h3><p class="ctx">Réalisé pendant mon stage chez Clair Group, pour Astonfly</p></div>
-      </div>
-      <div class="p-body">
-        <div class="p-text">
-          <h4>Le projet</h4>
-          <p>J’ai créé et participé à plusieurs contenus vidéo pour les réseaux sociaux de l’école. En voici un exemple.</p>
-          <h4>Ma contribution</h4>
-          <ul>
-            <li>Participation devant la caméra</li>
-            <li>Aide sur certains montages simples</li>
-          </ul>
-        </div>
-        <div class="video-stack single">
-        <a class="video-card" href="https://youtube.com/shorts/XP-OaA6UpWM" target="_blank" rel="noopener">
-          <img class="vc-thumb" src="https://i.ytimg.com/vi/XP-OaA6UpWM/oardefault.jpg" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/XP-OaA6UpWM/hqdefault.jpg'}else{this.remove()}">
-          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-          <span class="vc-text"><b>Un exemple en vidéo</b><br><span>Regarder sur YouTube</span></span>
+      <div class="hero__lead" data-hero>
+        <a class="status" href="#contact">
+          <span class="status__dot" aria-hidden="true"></span>
+          <span class="status__main" data-i18n="hero.status">Disponible dès maintenant</span>
         </a>
+        <p class="hero__accroche" data-i18n="hero.accroche">Du post Instagram au gala de <em>300&nbsp;invités.</em></p>
+        <p class="hero__intro" data-i18n="hero.intro">Étudiante en 4ᵉ année à l’EFAP Paris et <strong>Community &amp; Event Coordinator</strong> chez Astonfly, je cherche une alternance en marketing &amp; communication jusqu’en septembre 2028.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="#dossiers" data-magnetic><span class="roll"><span data-i18n="hero.cta1">Voir mes projets</span></span> <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="CV-Clara-Joly.pdf" download data-magnetic><span class="roll"><span class="cta-long" data-i18n="hero.cta2">Télécharger mon CV</span><span class="cta-short" data-i18n="hero.cta2s">Mon CV</span></span> <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-    </article>
-    <article class="project">
-      <div class="p-head">
-        <span class="p-num">02</span>
-        <div class="p-title"><span class="tag">Clair Group · Vidéo</span><h3>Film promotionnel Astonfly</h3><p class="ctx">Réalisé pendant mon stage chez Clair Group, pour Astonfly</p></div>
-        <a class="btn btn-ink" href="https://youtu.be/JbFjWgKtJbI" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Regarder</a>
-      </div>
-      <div class="gal g3 film">
-        <figure class="shot"><button type="button" data-cap="Préparation du tournage avec l’équipe"><img src="images/photo-1.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="Tournage du film promotionnel Astonfly, équipe en discussion avec le matériel"><span class="zoom">Agrandir</span></button></figure>
-        <figure class="shot top"><button type="button" data-cap="Mise en place d’une scène dans le hangar Astonfly"><img src="images/photo-2.jpg" width="1350" height="1800" loading="lazy" decoding="async" alt="Équipe Astonfly lors de la soirée de tournage"><span class="zoom">Agrandir</span></button></figure>
-        <figure class="shot top"><button type="button" data-cap="L’équipe de tournage réunie"><img src="images/photo-3.jpg" width="1012" height="1800" loading="lazy" decoding="async" alt="Photo de groupe avec l'équipe de tournage"><span class="zoom">Agrandir</span></button></figure>
-      </div>
-      <div class="p-body">
-        <div class="p-text">
-          <h4>Le projet</h4>
-          <p>Production d’une vidéo longue pour promouvoir l’école.</p>
+
+      <ul class="hero__cover" data-hero>
+        <li class="hero__cover-avail">
+          <span class="mono">01</span>
+          <strong data-i18n="hero.c3t">Alternance recherchée</strong>
+          <span data-i18n="hero.c3">Dès maintenant et jusqu’en septembre 2028, au rythme de 3 semaines en entreprise et 1 semaine à l’école.</span>
+        </li>
+        <li>
+          <span class="mono">02</span>
+          <strong data-i18n="hero.c1t">4 cérémonies par an</strong>
+          <span data-i18n="hero.c1">Je pilote la remise des ailes et des diplômes des élèves pilotes, de A à Z.</span>
+        </li>
+        <li>
+          <span class="mono">03</span>
+          <strong>Astonjob</strong>
+          <span data-i18n="hero.c2">Je mène la refonte de la plateforme carrière des pilotes et des Alumni.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Bandeau défilant -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span data-i18n="mq.1">Communication</span><span data-i18n="mq.2">Événementiel</span><span data-i18n="mq.3">Community management</span><span data-i18n="mq.4">Marketing digital</span><span data-i18n="mq.5">Création de contenus</span><span data-i18n="mq.6">Gestion de projet</span>
         </div>
-        <div class="p-text">
-          <h4>Ma contribution</h4>
-          <ul>
-            <li>Assistance à ma tutrice dans l’organisation du tournage</li>
-            <li>Présence sur le plateau pendant tout le tournage</li>
-            <li>Suivi du bon déroulement des prises de vue</li>
+        <div class="marquee__group">
+          <span data-i18n="mq.1">Communication</span><span data-i18n="mq.2">Événementiel</span><span data-i18n="mq.3">Community management</span><span data-i18n="mq.4">Marketing digital</span><span data-i18n="mq.5">Création de contenus</span><span data-i18n="mq.6">Gestion de projet</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ EN UNE PHRASE (les mots s'illuminent au défilement) ============ -->
+    <section class="manifesto" aria-labelledby="manifesto-k">
+      <div class="container">
+        <p class="manifesto__kicker kicker" id="manifesto-k" data-i18n="manifesto.k">En une phrase</p>
+        <p class="manifesto__text" data-i18n="manifesto">Créer des <em>contenus</em>, animer une <em>communauté</em>, organiser des <em>événements</em> de A à Z&nbsp;: c’est ce que je fais chaque jour chez Astonfly.</p>
+      </div>
+    </section>
+
+    <!-- ============ L'ÉDITO ============ -->
+    <section class="section edito" id="edito" aria-labelledby="edito-title">
+      <div class="container edito__grid">
+        <header class="edito__head">
+          <p class="kicker" data-i18n="edito.kicker">01 — L’édito</p>
+          <h2 class="h2" id="edito-title" data-split data-i18n="edito.title">Enchantée, <em>je suis Clara.</em></h2>
+        </header>
+
+        <figure class="edito__figure" data-reveal="image">
+          <div class="frame">
+            <img src="assets/img/clara-hangar-astonfly.jpg" width="1400" height="1050" loading="lazy" alt="Clara Joly souriante dans le hangar d’Astonfly, devant un avion école" data-i18n-attr="alt:edito.alt" data-speed="0.12">
+          </div>
+          <figcaption class="mono" data-i18n="edito.caption">Dans le hangar d’Astonfly</figcaption>
+        </figure>
+
+        <div class="edito__text">
+          <p class="lead" data-reveal data-i18n="edito.p1">Étudiante de 21&nbsp;ans en 4ᵉ année à l’EFAP Paris, en Communication & Marketing, je suis aujourd’hui Community and Event Coordinator en alternance chez Astonfly, une école de pilotage.</p>
+          <p data-reveal data-i18n="edito.p2">Après une première année de licence en Sciences économiques et sociales à l’Université Paris Cité, j’ai rejoint l’EFAP en 2023. Mes stages chez Jourdan puis chez Clair Group m’ont fait découvrir la communication digitale, la création de contenus et l’organisation de salons et de portes ouvertes.</p>
+          <p data-reveal data-i18n="edito.p3">Chez Astonfly, j’anime la communauté des élèves, des pilotes et des Alumni, j’organise les cérémonies, le gala, les rentrées et la vie étudiante, et je pilote la refonte de la plateforme carrière Astonjob.</p>
+          <p data-reveal data-i18n="edito.p4">Je cherche aujourd’hui une nouvelle alternance, jusqu’en septembre 2028, pour découvrir un nouveau secteur, de nouvelles missions et une équipe avec qui continuer à grandir. Mon ambition me pousse à me challenger&nbsp;: j’ai hâte de mettre mes compétences au service de vos projets.</p>
+          <p class="signature" data-reveal>Clara</p>
+          <a class="btn btn--ghost" href="#contact" data-reveal data-magnetic><span class="roll"><span data-i18n="edito.cta">Échanger avec moi</span></span> <span aria-hidden="true">→</span></a>
+        </div>
+
+        <aside class="edito__facts" aria-labelledby="facts-title">
+          <h3 class="mono facts__title" id="facts-title" data-i18n="facts.title">En bref</h3>
+          <dl class="facts">
+            <div data-reveal><dt data-i18n="f.school">École</dt><dd data-i18n="f.schoolv">EFAP Paris · 4ᵉ année, Master en cours</dd></div>
+            <div data-reveal><dt data-i18n="f.job">Alternance actuelle</dt><dd>Astonfly · Community & Event Coordinator</dd></div>
+            <div data-reveal><dt data-i18n="f.rhythm">Rythme</dt><dd data-i18n="f.rhythmv">3 semaines en entreprise, 1 semaine à l’école</dd></div>
+            <div data-reveal><dt data-i18n="f.avail">Disponibilité</dt><dd data-i18n="f.availv">Dès maintenant, jusqu’en septembre 2028</dd></div>
+            <div data-reveal><dt data-i18n="f.lang">Langues</dt><dd data-i18n="f.langv">Français, anglais B2-C1, espagnol A2</dd></div>
+            <div data-reveal><dt data-i18n="f.place">Basée à</dt><dd>Paris</dd></div>
+          </dl>
+          <div class="words" data-reveal>
+            <p class="mono" data-i18n="words.title">En trois mots</p>
+            <ul>
+              <li data-i18n="w1">Organisée</li>
+              <li data-i18n="w2">Créative</li>
+              <li data-i18n="w3">Dynamique</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ EN CHIFFRES ============ -->
+    <section class="stats" aria-labelledby="stats-title">
+      <div class="container">
+        <h2 class="kicker" id="stats-title" data-i18n="stats.kicker">En chiffres</h2>
+        <ul class="stats__list">
+          <li data-reveal><span class="stat__num" data-count="300">300</span><span class="stat__label" data-i18n="stats.1">invités au gala annuel</span></li>
+          <li data-reveal><span class="stat__num" data-count="4">4</span><span class="stat__label" data-i18n="stats.2">cérémonies de remise des ailes et des diplômes par an, environ 100&nbsp;invités chacune</span></li>
+          <li data-reveal><span class="stat__num" data-count="4">4</span><span class="stat__label" data-i18n="stats.3">rentrées d’élèves à organiser chaque année</span></li>
+          <li data-reveal><span class="stat__num" data-count="60">60</span><span class="stat__label" data-i18n="stats.4">élèves accueillis à la rentrée de septembre</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Bandeau des 3 mots -->
+    <div class="marquee marquee--words" aria-hidden="true">
+      <div class="marquee__track marquee__track--reverse">
+        <div class="marquee__group">
+          <span data-i18n="w1">Organisée</span><span data-i18n="w2">Créative</span><span data-i18n="w3">Dynamique</span><span data-i18n="w1">Organisée</span><span data-i18n="w2">Créative</span><span data-i18n="w3">Dynamique</span>
+        </div>
+        <div class="marquee__group">
+          <span data-i18n="w1">Organisée</span><span data-i18n="w2">Créative</span><span data-i18n="w3">Dynamique</span><span data-i18n="w1">Organisée</span><span data-i18n="w2">Créative</span><span data-i18n="w3">Dynamique</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ LE PARCOURS ============ -->
+    <section class="section journey" id="parcours" aria-labelledby="journey-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker" data-i18n="journey.kicker">02 — Le parcours</p>
+          <h2 class="h2" id="journey-title" data-split data-i18n="journey.title">Du marketing digital <em>à l’événementiel.</em></h2>
+          <p class="section__intro" data-reveal data-i18n="journey.intro">Chaque expérience m’a appris à créer, communiquer et organiser.</p>
+        </header>
+
+        <h3 class="journey__sub mono" data-i18n="journey.xp">Expériences</h3>
+        <div class="timeline">
+          <div class="timeline__track" aria-hidden="true"><span class="timeline__progress"></span></div>
+          <ol class="tl-list">
+
+            <li class="tl">
+              <div class="tl__when">
+                <span class="tl__year" aria-hidden="true">2026</span>
+                <span class="tl__date mono" data-i18n="xp1.date">Août 2026 — aujourd’hui</span>
+                <span class="tag" data-i18n="type.alt">Alternance</span>
+              </div>
+              <span class="tl__dot" aria-hidden="true"></span>
+              <div class="tl__card">
+                <h4 class="tl__company">Astonfly</h4>
+                <p class="tl__role">Community and Event Coordinator</p>
+                <p class="tl__sum" data-i18n="xp1.sum">Au sein d’Astonfly, école de pilotage, mon poste est à la croisée du community management, du projet digital et de l’événementiel&nbsp;: j’anime la communauté des élèves, des pilotes et des Alumni, et je coordonne les événements qui rythment l’année.</p>
+                <button class="tl__toggle" type="button" aria-expanded="true" aria-controls="xp1-more">
+                  <span class="tl__toggle-more" data-i18n="tl.more">Voir les missions</span><span class="tl__toggle-less" data-i18n="tl.less">Masquer les missions</span><span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="tl__more is-open" id="xp1-more">
+                  <div>
+                    <ul class="tl__missions">
+                      <li><strong data-i18n="xp1.m1t">Plateforme carrière Astonjob</strong><span data-i18n="xp1.m1">Piloter la refonte et assurer la gestion quotidienne d’Astonjob, la plateforme carrière des pilotes et des Alumni&nbsp;: expérience utilisateur, mise à jour des contenus, suivi.</span></li>
+                      <li><strong data-i18n="xp1.m2t">Remise des ailes et des diplômes, 4 fois par an</strong><span data-i18n="xp1.m2">Piloter la cérémonie de bout en bout, de l’envoi des invitations à la coordination du jour J.</span></li>
+                      <li><strong data-i18n="xp1.m3t">Gala annuel</strong><span data-i18n="xp1.m3">Organiser le gala annuel, du choix du lieu à la gestion des inscriptions.</span></li>
+                      <li><strong data-i18n="xp1.m4t">Rentrées des élèves, 4 par an</strong><span data-i18n="xp1.m4">Accueil, communication, semaine d’intégration et logistique. La rentrée de septembre, la plus importante, accueille 60 élèves.</span></li>
+                      <li><strong data-i18n="xp1.m5t">Vie étudiante</strong><span data-i18n="xp1.m5">Afterworks et masterclasses&nbsp;: organiser les événements et améliorer leur déroulement au fil des éditions.</span></li>
+                    </ul>
+                  </div>
+                </div>
+                <ul class="chips" aria-label="Compétences mobilisées" data-i18n-attr="aria-label:chips.aria">
+                  <li>Community management</li>
+                  <li data-i18n="xp1.c2">Projet digital & UX</li>
+                  <li>Communication</li>
+                  <li data-i18n="xp1.c4">Organisation d’événements</li>
+                  <li data-i18n="xp1.c5">Coordination de prestataires</li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="tl">
+              <div class="tl__when">
+                <span class="tl__year" aria-hidden="true">2026</span>
+                <span class="tl__date mono" data-i18n="xp2.date">Juin — juillet 2026</span>
+                <span class="tag" data-i18n="type.season">Emploi saisonnier</span>
+              </div>
+              <span class="tl__dot" aria-hidden="true"></span>
+              <div class="tl__card">
+                <h4 class="tl__company">ASCORA</h4>
+                <p class="tl__role" data-i18n="role.admin">Assistante administrative</p>
+                <p class="tl__sum" data-i18n="xp2.sum">Un poste en back-office qui demande rigueur et fiabilité&nbsp;: le suivi des dossiers clients et la mise à jour des données au quotidien.</p>
+                <button class="tl__toggle" type="button" aria-expanded="false" aria-controls="xp2-more">
+                  <span class="tl__toggle-more" data-i18n="tl.more">Voir les missions</span><span class="tl__toggle-less" data-i18n="tl.less">Masquer les missions</span><span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="tl__more" id="xp2-more">
+                  <div>
+                    <ul class="tl__missions">
+                      <li><strong data-i18n="xp2.m1t">Gestion des sinistres clients</strong><span data-i18n="xp2.m1">Suivi et traitement des dossiers de sinistres des clients.</span></li>
+                      <li><strong data-i18n="xp2.m2t">Tri et classement des contrats</strong><span data-i18n="xp2.m2">Organisation des contrats pour un accès rapide et fiable.</span></li>
+                      <li><strong data-i18n="xp2.m3t">Mise à jour des fiches clients</strong><span data-i18n="xp2.m3">Saisie et actualisation des informations clients sur le logiciel ADHOC.</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="tl">
+              <div class="tl__when">
+                <span class="tl__year" aria-hidden="true">2025</span>
+                <span class="tl__date mono" data-i18n="xp3.date">Septembre — décembre 2025</span>
+                <span class="tag" data-i18n="type.intern">Stage</span>
+              </div>
+              <span class="tl__dot" aria-hidden="true"></span>
+              <div class="tl__card">
+                <h4 class="tl__company">Clair Group</h4>
+                <p class="tl__role" data-i18n="role.commk">Assistante communication & marketing</p>
+                <p class="tl__sum" data-i18n="xp3.sum">Un stage tourné vers le marketing digital&nbsp;: gestion des réseaux sociaux, création de contenus photo et vidéo, organisation de salons et de portes ouvertes.</p>
+                <button class="tl__toggle" type="button" aria-expanded="false" aria-controls="xp3-more">
+                  <span class="tl__toggle-more" data-i18n="tl.more">Voir les missions</span><span class="tl__toggle-less" data-i18n="tl.less">Masquer les missions</span><span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="tl__more" id="xp3-more">
+                  <div>
+                    <ul class="tl__missions">
+                      <li><strong data-i18n="xp3.m1t">Réseaux sociaux</strong><span data-i18n="xp3.m1">Gestion des comptes et publication des contenus.</span></li>
+                      <li><strong data-i18n="xp3.m2t">Contenus photo & vidéo</strong><span data-i18n="xp3.m2">Couverture des événements en photo et en vidéo pour alimenter la communication.</span></li>
+                      <li><strong data-i18n="xp3.m3t">Salons & portes ouvertes</strong><span data-i18n="xp3.m3">Participation à l’organisation des salons et des journées portes ouvertes.</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="tl">
+              <div class="tl__when">
+                <span class="tl__year" aria-hidden="true">2025</span>
+                <span class="tl__date mono" data-i18n="xp4.date">Janvier — mars 2025</span>
+                <span class="tag" data-i18n="type.intern">Stage</span>
+              </div>
+              <span class="tl__dot" aria-hidden="true"></span>
+              <div class="tl__card">
+                <h4 class="tl__company">Clair Group</h4>
+                <p class="tl__role" data-i18n="role.commk">Assistante communication & marketing</p>
+                <p class="tl__sum" data-i18n="xp4.sum">Mon premier stage chez Clair Group, centré sur la communication interne et la production de contenu vidéo.</p>
+                <button class="tl__toggle" type="button" aria-expanded="false" aria-controls="xp4-more">
+                  <span class="tl__toggle-more" data-i18n="tl.more">Voir les missions</span><span class="tl__toggle-less" data-i18n="tl.less">Masquer les missions</span><span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="tl__more" id="xp4-more">
+                  <div>
+                    <ul class="tl__missions">
+                      <li><strong data-i18n="xp4.m1t">Communication RH</strong><span data-i18n="xp4.m1">Réalisation de supports de communication liés aux ressources humaines.</span></li>
+                      <li><strong data-i18n="xp4.m2t">Tournage vidéo</strong><span data-i18n="xp4.m2">Participation à l’organisation d’un tournage vidéo et présence sur le plateau.</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="tl">
+              <div class="tl__when">
+                <span class="tl__year" aria-hidden="true">2024</span>
+                <span class="tl__date mono" data-i18n="xp5.date">Avril — mai 2024</span>
+                <span class="tag" data-i18n="type.intern">Stage</span>
+              </div>
+              <span class="tl__dot" aria-hidden="true"></span>
+              <div class="tl__card">
+                <h4 class="tl__company">Jourdan</h4>
+                <p class="tl__role" data-i18n="role.com">Assistante communication</p>
+                <p class="tl__sum" data-i18n="xp5.sum">Une première expérience en communication, entre animation des réseaux sociaux et création graphique.</p>
+                <button class="tl__toggle" type="button" aria-expanded="false" aria-controls="xp5-more">
+                  <span class="tl__toggle-more" data-i18n="tl.more">Voir les missions</span><span class="tl__toggle-less" data-i18n="tl.less">Masquer les missions</span><span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="tl__more" id="xp5-more">
+                  <div>
+                    <ul class="tl__missions">
+                      <li><strong data-i18n="xp5.m1t">Gestion des réseaux sociaux</strong><span data-i18n="xp5.m1">Création et publication de contenus sur les réseaux de l’entreprise.</span></li>
+                      <li><strong data-i18n="xp5.m2t">Création d’affiches</strong><span data-i18n="xp5.m2">Conception de visuels et d’affiches de communication.</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="tl">
+              <div class="tl__when">
+                <span class="tl__year" aria-hidden="true">2023</span>
+                <span class="tl__date mono" data-i18n="xp6.date">Juin — juillet 2023</span>
+                <span class="tag" data-i18n="type.season">Emploi saisonnier</span>
+              </div>
+              <span class="tl__dot" aria-hidden="true"></span>
+              <div class="tl__card">
+                <h4 class="tl__company">ASCORA</h4>
+                <p class="tl__role" data-i18n="role.admin">Assistante administrative</p>
+                <p class="tl__sum" data-i18n="xp6.sum">Ma première expérience professionnelle, qui m’a appris les bases de l’organisation et du classement documentaire.</p>
+                <button class="tl__toggle" type="button" aria-expanded="false" aria-controls="xp6-more">
+                  <span class="tl__toggle-more" data-i18n="tl.more">Voir les missions</span><span class="tl__toggle-less" data-i18n="tl.less">Masquer les missions</span><span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="tl__more" id="xp6-more">
+                  <div>
+                    <ul class="tl__missions">
+                      <li><strong data-i18n="xp6.m1t">Tri, classement & archivage</strong><span data-i18n="xp6.m1">Traitement et archivage des documents de l’entreprise.</span></li>
+                      <li><strong data-i18n="xp6.m2t">Organisation des dossiers</strong><span data-i18n="xp6.m2">Structuration des dossiers pour faciliter leur suivi.</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <h3 class="journey__sub mono" data-i18n="journey.edu">Formation</h3>
+        <ol class="edu">
+          <li data-reveal>
+            <span class="edu__years mono" data-i18n="edu1.years">2023 — aujourd’hui</span>
+            <span class="edu__school">EFAP Paris 14ᵉ</span>
+            <span class="edu__degree" data-i18n="edu1.deg">École de communication · Master en cours (4ᵉ année)</span>
+          </li>
+          <li data-reveal>
+            <span class="edu__years mono">2022 — 2023</span>
+            <span class="edu__school">Université Paris Cité</span>
+            <span class="edu__degree" data-i18n="edu2.deg">Licence Sciences économiques et sociales (1ʳᵉ année)</span>
+          </li>
+          <li data-reveal>
+            <span class="edu__years mono">2019 — 2022</span>
+            <span class="edu__school" data-i18n="edu3.school">Lycée Alexandre Dumas, Saint-Cloud</span>
+            <span class="edu__degree" data-i18n="edu3.deg">Baccalauréat général, mention Assez bien</span>
+          </li>
+          <li data-reveal>
+            <span class="edu__years mono">2015 — 2019</span>
+            <span class="edu__school" data-i18n="edu4.school">Collège Henri Bergson, Garches</span>
+            <span class="edu__degree" data-i18n="edu4.deg">Brevet des collèges, mention Bien</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ LES DOSSIERS ============ -->
+    <section class="section cases" id="dossiers" aria-labelledby="cases-title">
+      <div class="cases__pin">
+        <div class="container">
+          <header class="section__head">
+            <p class="kicker" data-i18n="cases.kicker">03 — Les dossiers</p>
+            <h2 class="h2" id="cases-title" data-split data-i18n="cases.title">Sur le <em>terrain.</em></h2>
+            <p class="section__intro" data-reveal data-i18n="cases.intro">Des événements que j’organise de A à Z, et un projet digital que je pilote. Ouvrez une invitation pour découvrir le dossier.</p>
+            <p class="cases__hint mono" aria-hidden="true"><span data-i18n="cases.hint">Faites glisser</span> <span class="cases__hint-arrow">→</span></p>
+          </header>
+        </div>
+
+        <!-- Sur ordinateur, les billets défilent à l'horizontale ; sur téléphone, on les fait glisser -->
+        <div class="cases__viewport">
+          <div class="cases__track">
+        <article class="ticket ticket--featured" data-case="gala">
+          <div class="ticket__main">
+            <div class="ticket__media">
+              <img src="assets/img/gala-astonfly-2025.jpg" width="1179" height="775" loading="lazy" alt="Saxophoniste sur scène au gala Astonfly 2025" data-i18n-attr="alt:t.gala.alt">
+              <span class="ticket__badge mono" data-i18n="t.featured">★ Projet phare</span>
+            </div>
+            <div class="ticket__body">
+              <p class="ticket__cat mono" data-i18n="t.gala.cat">Événement · Clair Group pour Astonfly</p>
+              <h3 class="ticket__title" data-i18n="t.gala.title">Gala annuel Astonfly</h3>
+              <p class="ticket__text" data-i18n="t.gala.text">Le grand rendez-vous annuel de l’école&nbsp;: 300&nbsp;invités, et une organisation à laquelle j’ai participé de la préparation jusqu’au jour J.</p>
+              <button class="ticket__open" type="button" aria-haspopup="dialog"><span data-i18n="t.open">Ouvrir le dossier</span> <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="ticket__stub" aria-hidden="true">
+            <span class="ticket__admit" data-i18n="t.admit">R.S.V.P.</span>
+            <span class="ticket__num">300</span>
+            <span class="ticket__unit" data-i18n="t.guests">invités</span>
+            <svg class="ticket__qr" viewBox="0 0 21 21" aria-hidden="true" focusable="false"><use href="#qr"/></svg>
+            <span class="ticket__serial mono">N°01 · 2025</span>
+          </div>
+        </article>
+
+          <article class="ticket" data-case="remise-des-ailes">
+            <div class="ticket__main">
+              <div class="ticket__media">
+                <img src="assets/img/remise-ailes-diplomes.jpg" width="1600" height="1066" loading="lazy" alt="Un plateau d’ailes de pilote dorées prêtes à être remises, devant les élèves pilotes alignés" data-i18n-attr="alt:t.ailes.alt">
+              </div>
+              <div class="ticket__body">
+                <p class="ticket__cat mono" data-i18n="t.ailes.cat">Événement · Astonfly</p>
+                <h3 class="ticket__title" data-i18n="t.ailes.title">Remise des ailes et des diplômes</h3>
+                <p class="ticket__text" data-i18n="t.ailes.text">Quatre fois par an, la cérémonie où les élèves pilotes reçoivent leurs ailes et leurs diplômes. Je l’organise de A à Z.</p>
+                <button class="ticket__open" type="button" aria-haspopup="dialog"><span data-i18n="t.open">Ouvrir le dossier</span> <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <div class="ticket__stub" aria-hidden="true">
+              <span class="ticket__admit" data-i18n="t.admit">R.S.V.P.</span>
+              <span class="ticket__num">≈100</span>
+              <span class="ticket__unit" data-i18n="t.guests">invités</span>
+              <svg class="ticket__qr" viewBox="0 0 21 21" aria-hidden="true" focusable="false"><use href="#qr"/></svg>
+              <span class="ticket__serial mono">N°02</span>
+            </div>
+          </article>
+
+          <article class="ticket" data-case="rentrees">
+            <div class="ticket__main">
+              <div class="ticket__media">
+                <img src="assets/img/rentree.jpg" width="1179" height="685" loading="lazy" alt="Les nouveaux élèves pilotes en salle de cours pendant la présentation de rentrée" data-i18n-attr="alt:t.rentrees.alt">
+                <span class="ticket__badge mono" data-i18n="t.rentrees.media">60 élèves en septembre</span>
+              </div>
+              <div class="ticket__body">
+                <p class="ticket__cat mono" data-i18n="t.ailes.cat">Événement · Astonfly</p>
+                <h3 class="ticket__title" data-i18n="t.rentrees.title">Rentrées des élèves</h3>
+                <p class="ticket__text" data-i18n="t.rentrees.text">Quatre rentrées par an à préparer&nbsp;: accueil, communication, semaine d’intégration et logistique.</p>
+                <button class="ticket__open" type="button" aria-haspopup="dialog"><span data-i18n="t.open">Ouvrir le dossier</span> <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <div class="ticket__stub" aria-hidden="true">
+              <span class="ticket__admit" data-i18n="t.admit">R.S.V.P.</span>
+              <span class="ticket__num">4×</span>
+              <span class="ticket__unit" data-i18n="t.peryear">par an</span>
+              <svg class="ticket__qr" viewBox="0 0 21 21" aria-hidden="true" focusable="false"><use href="#qr"/></svg>
+              <span class="ticket__serial mono">N°03</span>
+            </div>
+          </article>
+
+          <article class="ticket" data-case="vie-etudiante">
+            <div class="ticket__main">
+              <div class="ticket__media">
+                <img src="assets/img/vie-etudiante-halloween.jpg" width="1600" height="830" loading="lazy" alt="Quatre participants déguisés lors de la soirée Halloween de l’école" data-i18n-attr="alt:t.vie.alt">
+                <span class="ticket__badge mono" data-i18n="t.vie.badge">Soirée Halloween</span>
+              </div>
+              <div class="ticket__body">
+                <p class="ticket__cat mono" data-i18n="t.ailes.cat">Événement · Astonfly</p>
+                <h3 class="ticket__title" data-i18n="t.vie.title">Vie étudiante</h3>
+                <p class="ticket__text" data-i18n="t.vie.text">Afterworks et masterclasses&nbsp;: les rendez-vous qui font vivre la communauté des élèves, édition après édition.</p>
+                <button class="ticket__open" type="button" aria-haspopup="dialog"><span data-i18n="t.open">Ouvrir le dossier</span> <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <div class="ticket__stub" aria-hidden="true">
+              <span class="ticket__admit" data-i18n="t.admit">R.S.V.P.</span>
+              <span class="ticket__num">2</span>
+              <span class="ticket__unit">formats</span>
+              <svg class="ticket__qr" viewBox="0 0 21 21" aria-hidden="true" focusable="false"><use href="#qr"/></svg>
+              <span class="ticket__serial mono">N°04</span>
+            </div>
+          </article>
+
+          <article class="ticket ticket--pass" data-case="astonjob">
+            <div class="ticket__main">
+              <div class="ticket__media ticket__media--app" aria-hidden="true">
+                <div class="app">
+                  <div class="app__bar"><i></i><i></i><i></i><span>astonjob</span></div>
+                  <div class="app__body"><b></b><b></b><b></b><span class="app__btn"></span></div>
+                </div>
+              </div>
+              <div class="ticket__body">
+                <p class="ticket__cat mono" data-i18n="t.job.cat">Digital & UX · Astonfly</p>
+                <h3 class="ticket__title" data-i18n="t.job.title">Refonte Astonjob</h3>
+                <p class="ticket__text" data-i18n="t.job.text">Je pilote la refonte d’Astonjob, la plateforme carrière des pilotes et des Alumni d’Astonfly, et j’en assure la gestion au quotidien.</p>
+                <button class="ticket__open" type="button" aria-haspopup="dialog"><span data-i18n="t.open">Ouvrir le dossier</span> <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <div class="ticket__stub" aria-hidden="true">
+              <span class="ticket__admit" data-i18n="t.access">Accès</span>
+              <span class="ticket__num">UX</span>
+              <span class="ticket__unit" data-i18n="t.digital">projet digital</span>
+              <svg class="ticket__qr" viewBox="0 0 21 21" aria-hidden="true" focusable="false"><use href="#qr"/></svg>
+              <span class="ticket__serial mono">N°05</span>
+            </div>
+          </article>
+
+            <a class="cases__end" href="#contact">
+              <span class="mono" data-i18n="cases.endk">Le prochain dossier</span>
+              <span class="cases__end-title" data-i18n="cases.endt">C’est peut-être <em>le vôtre.</em></span>
+              <span class="btn btn--primary"><span class="roll"><span data-i18n="cases.endcta">Me contacter</span></span> <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="container"><div class="cases__bar" aria-hidden="true"><span></span></div></div>
+      </div>
+    </section>
+
+    <!-- ============ À L'ÉCOLE : les projets EFAP, présentés comme des copies d'école ============ -->
+    <section class="section school" id="ecole" aria-labelledby="school-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker" data-i18n="school.kicker">04 — À l’école</p>
+          <h2 class="h2" id="school-title" data-split data-i18n="school.title">Sur les bancs <em>de l’EFAP.</em></h2>
+          <p class="section__intro" data-reveal data-i18n="school.intro">Trois projets menés pendant ma formation à l’EFAP, entre brand content, design d’interface et motion design. Ouvrez une copie pour découvrir le projet.</p>
+        </header>
+
+        <div class="copies">
+          <article class="copy" data-case="be-nuts">
+            <div class="copy__paper">
+              <div class="copy__top">
+                <div class="copy__media">
+                  <img src="assets/img/ecole-be-nuts.jpg" width="700" height="990" loading="lazy" alt="Affiche d’invitation « Le casse du siècle » pour l’anniversaire de Be Nuts" data-i18n-attr="alt:c.nuts.alt">
+                </div>
+                <span class="copy__tape" aria-hidden="true"></span>
+                <span class="copy__stamp" aria-hidden="true"><span class="copy__stamp-in"><b>EFAP</b><small data-i18n="c.stamp">Projet d’école</small></span></span>
+              </div>
+              <div class="copy__body">
+                <span class="copy__num" aria-hidden="true">1</span>
+                <p class="copy__cat mono" data-i18n="c.nuts.cat">Marketing &amp; brand content</p>
+                <h3 class="copy__title" data-i18n="c.nuts.title">Mail d’invitation vidéo pour Be Nuts</h3>
+                <p class="copy__text" data-i18n="c.nuts.text">Au lieu d’un mail classique, une invitation en vidéo façon escape game, que j’ai portée de A à Z, jusqu’à jouer dedans.</p>
+                <button class="ticket__open" type="button" aria-haspopup="dialog"><span data-i18n="c.open">Voir le projet</span> <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="copy" data-case="prime-video">
+            <div class="copy__paper">
+              <div class="copy__top">
+                <div class="copy__media">
+                  <img src="assets/img/ecole-prime-video-figma.jpg" width="1800" height="1015" loading="lazy" alt="Maquette d’amélioration de la page Escort Boys réalisée sur Figma, à côté de la page actuelle" data-i18n-attr="alt:c.prime.alt">
+                </div>
+                <span class="copy__tape" aria-hidden="true"></span>
+                <span class="copy__stamp" aria-hidden="true"><span class="copy__stamp-in"><b>EFAP</b><small data-i18n="c.stamp">Projet d’école</small></span></span>
+              </div>
+              <div class="copy__body">
+                <span class="copy__num" aria-hidden="true">2</span>
+                <p class="copy__cat mono">UI/UX</p>
+                <h3 class="copy__title" data-i18n="c.prime.title">Refonte de la page « Escort Boys » sur Prime Video</h3>
+                <p class="copy__text" data-i18n="c.prime.text">Audit de la page existante, wireframes à la main, puis maquette d’amélioration sur Figma.</p>
+                <button class="ticket__open" type="button" aria-haspopup="dialog"><span data-i18n="c.open">Voir le projet</span> <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+
+          <article class="copy" data-case="cv-video">
+            <div class="copy__paper">
+              <div class="copy__top">
+                <div class="copy__media copy__media--reel" aria-hidden="true">
+                  <div class="reel">
+                    <div class="reel__bar"><i></i><i></i><i></i><span>cv-video.mp4</span></div>
+                    <div class="reel__screen"><span class="reel__title">C<em>V</em></span><span class="reel__play"></span></div>
+                    <div class="reel__timeline"><i><b></b><b></b></i><i><b></b><b></b><b></b></i><i><b></b></i><span class="reel__head"></span></div>
+                  </div>
+                </div>
+                <span class="copy__tape" aria-hidden="true"></span>
+                <span class="copy__stamp" aria-hidden="true"><span class="copy__stamp-in"><b>EFAP</b><small data-i18n="c.stamp">Projet d’école</small></span></span>
+              </div>
+              <div class="copy__body">
+                <span class="copy__num" aria-hidden="true">3</span>
+                <p class="copy__cat mono">Motion design</p>
+                <h3 class="copy__title" data-i18n="c.cv.title">CV vidéo en motion design</h3>
+                <p class="copy__text" data-i18n="c.cv.text">Mon parcours et mes compétences racontés en animation, en alternative au CV papier.</p>
+                <button class="ticket__open" type="button" aria-haspopup="dialog"><span data-i18n="c.open">Voir le projet</span> <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SAVOIR-FAIRE ============ -->
+    <section class="section skills" id="savoir-faire" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker" data-i18n="skills.kicker">05 — Savoir-faire</p>
+          <h2 class="h2" id="skills-title" data-split data-i18n="skills.title">Ce que je mets en pratique <em>au quotidien.</em></h2>
+        </header>
+
+        <div class="skills__grid">
+          <div class="skills__col">
+            <h3 class="skills__h" data-reveal data-i18n="skills.events">Événementiel</h3>
+            <ul class="skill-list">
+              <li data-reveal><span class="mono">01</span><div><h4 data-i18n="s.e1t">Organisation d’événements</h4><p data-i18n="s.e1">Remises des ailes et des diplômes, gala, afterworks et masterclasses chez Astonfly&nbsp;; salons et portes ouvertes chez Clair Group.</p></div></li>
+              <li data-reveal><span class="mono">02</span><div><h4 data-i18n="s.e2t">Coordination de prestataires</h4><p data-i18n="s.e2">Recherche de lieux, consultation des prestataires et suivi jusqu’au jour J.</p></div></li>
+              <li data-reveal><span class="mono">03</span><div><h4 data-i18n="s.e3t">Gestion logistique</h4><p data-i18n="s.e3">Préparation des espaces, protocole, accueil des invités et organisation des 4 rentrées annuelles.</p></div></li>
+            </ul>
+          </div>
+
+          <div class="skills__col">
+            <h3 class="skills__h" data-reveal data-i18n="skills.com">Communication & marketing</h3>
+            <ul class="skill-list">
+              <li data-reveal><span class="mono">04</span><div><h4 data-i18n="s.c1t">Création de contenus</h4><p data-i18n="s.c1">Vidéos pour les réseaux sociaux, affiches et visuels, CV vidéo en motion design.</p></div></li>
+              <li data-reveal><span class="mono">05</span><div><h4 data-i18n="s.c2t">Stratégie de communication</h4><p data-i18n="s.c2">Formats et calendriers de publication pensés en lien avec les objectifs de l’école.</p></div></li>
+              <li data-reveal><span class="mono">06</span><div><h4>Community management</h4><p data-i18n="s.c3">Gestion de comptes, contenus photo et vidéo, animation de la communauté des élèves et des Alumni.</p></div></li>
+              <li data-reveal><span class="mono">07</span><div><h4 data-i18n="s.c4t">Gestion de projet digital</h4><p data-i18n="s.c4">Pilotage de la refonte d’Astonjob, refonte UI/UX d’une page Prime Video.</p></div></li>
+            </ul>
+          </div>
+
+          <div class="skills__col skills__col--tools">
+            <h3 class="skills__h" data-reveal data-i18n="skills.tools">Outils</h3>
+            <ul class="tools" data-reveal>
+              <li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Premiere Pro</li><li>Canva</li><li>Figma</li><li>Notion</li><li data-i18n="tool.ai">Outils d’IA</li><li>Word</li><li>PowerPoint</li><li data-i18n="tool.licence">Permis B</li>
+            </ul>
+            <h3 class="skills__h" data-reveal data-i18n="skills.langs">Langues</h3>
+            <ul class="langs">
+              <li data-reveal><div class="langs__row"><strong data-i18n="lang.fr">Français</strong><span data-i18n="lang.frv">Langue maternelle</span></div><span class="bar"><i style="--v: 100%"></i></span></li>
+              <li data-reveal><div class="langs__row"><strong data-i18n="lang.en">Anglais</strong><span>B2-C1 · Cambridge B2 (2022)</span></div><span class="bar"><i style="--v: 78%"></i></span></li>
+              <li data-reveal><div class="langs__row"><strong data-i18n="lang.es">Espagnol</strong><span>A2</span></div><span class="bar"><i style="--v: 34%"></i></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ILS EN PARLENT (affichée dès qu'il y a des recommandations dans content.js) ============ -->
+    <section class="section quotes" id="avis" aria-labelledby="quotes-title" hidden>
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker" data-i18n="quotes.kicker">Ils en parlent</p>
+          <h2 class="h2" id="quotes-title" data-i18n="quotes.title">Ce qu’on dit <em>de mon travail.</em></h2>
+        </header>
+        <div class="quotes__list"></div>
+      </div>
+    </section>
+
+    <!-- ============ HORS-CHAMP ============ -->
+    <section class="section passions" id="hors-champ" aria-labelledby="passions-title">
+      <div class="container">
+        <header class="section__head">
+          <p class="kicker" data-i18n="passions.kicker">06 — Hors-champ</p>
+          <h2 class="h2" id="passions-title" data-split data-i18n="passions.title">Quand je ne suis pas <em>en coulisses.</em></h2>
+          <p class="section__intro" data-reveal data-i18n="passions.intro">Ce qui me nourrit et m’inspire au quotidien.</p>
+        </header>
+      </div>
+      <div class="passions__rows">
+        <ul class="passions__row" data-dir="-1">
+          <li data-i18n="p1">Voyages</li><li data-i18n="p2">Photographie</li><li data-i18n="p3">Musique</li>
+          <li aria-hidden="true" data-i18n="p1">Voyages</li><li aria-hidden="true" data-i18n="p2">Photographie</li><li aria-hidden="true" data-i18n="p3">Musique</li>
+        </ul>
+        <ul class="passions__row passions__row--outline" data-dir="1">
+          <li data-i18n="p4">Mode</li><li data-i18n="p5">Cosmétique</li><li data-i18n="p6">Sport & course à pied</li>
+          <li aria-hidden="true" data-i18n="p4">Mode</li><li aria-hidden="true" data-i18n="p5">Cosmétique</li><li aria-hidden="true" data-i18n="p6">Sport & course à pied</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <p class="kicker" data-i18n="contact.kicker">07 — Contact</p>
+        <h2 class="contact__title" id="contact-title" data-split data-i18n="contact.title">Travaillons <em>ensemble.</em></h2>
+
+        <div class="contact__grid">
+          <div class="contact__main">
+            <p class="contact__text" data-reveal data-i18n="contact.text">Vous cherchez une alternante motivée en marketing et communication&nbsp;? Je serai ravie d’échanger avec vous.</p>
+            <div class="contact__mail" data-reveal>
+              <a class="contact__email" href="mailto:cjoly9@icloud.com">cjoly9@icloud.com</a>
+              <button class="btn btn--ghost btn--sm" type="button" data-copy="cjoly9@icloud.com"><span data-i18n="contact.copy">Copier l’e-mail</span></button>
+            </div>
+            <div class="contact__ctas" data-reveal>
+              <a class="btn btn--primary" href="mailto:cjoly9@icloud.com" data-magnetic><span class="roll"><span data-i18n="contact.write">Écrivez-moi</span></span> <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <ul class="contact__links">
+            <li data-reveal><span class="mono" data-i18n="contact.phone">Téléphone</span><a href="tel:+33761497505">07 61 49 75 05</a></li>
+            <li data-reveal><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/clara-joly-" target="_blank" rel="noopener">linkedin.com/in/clara-joly- <span aria-hidden="true">↗</span></a></li>
+            <li data-reveal><span class="mono">CV</span><a href="CV-Clara-Joly.pdf" download data-i18n="contact.cv">Télécharger mon CV (PDF)</a></li>
           </ul>
         </div>
       </div>
-    </article>
-    <article class="project">
-      <div class="p-head">
-        <span class="p-num">03</span>
-        <div class="p-title"><span class="tag">Astonfly · Cérémonie</span><h3>Remise des ailes</h3><p class="ctx">Réalisé pendant mon alternance chez Astonfly</p></div>
-        <a class="btn btn-ink" href="https://www.instagram.com/reel/DalE_XSjorS/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Regarder</a>
-      </div>
-      <div class="p-body stack">
-        <figure class="shot nat"><button type="button" data-cap="Les promotions réunies lors de la remise des ailes"><img src="images/photo-4.jpg" width="1179" height="613" loading="lazy" decoding="async" alt="Élèves pilotes Astonfly réunis lors de la cérémonie de remise des ailes"><span class="zoom">Agrandir</span></button></figure>
-        <div class="p-text">
-          <h4>Le projet</h4>
-          <div class="stats"><span><b>≈ 100</b>participants</span><span><b>4</b>cérémonies par an</span></div>
-          <p>Une cérémonie organisée 4 fois par an pour célébrer les élèves pilotes. J’en gère l’organisation de A à Z.</p>
-          <h4>Ma contribution</h4>
-          <ul>
-            <li>Envoi des invitations et suivi de la liste des invités</li>
-            <li>Réservation et préparation de la salle</li>
-            <li>Construction du déroulé de la cérémonie</li>
-            <li>Coordination des prestataires</li>
-            <li>Coordination de l’événement le jour J</li>
-          </ul>
-        </div>
-      </div>
-    </article>
-    <article class="project">
-      <div class="p-head">
-        <span class="p-num">04</span>
-        <div class="p-title"><span class="tag">Clair Group · Soirée</span><h3>Gala annuel Astonfly</h3><p class="ctx">Réalisé pendant mon stage chez Clair Group, pour Astonfly</p></div>
-        <a class="btn btn-ink" href="https://www.instagram.com/reel/DLF1urQtIv7/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Regarder</a>
-      </div>
-      <div class="p-body">
-        <div class="p-text">
-          <h4>Le projet</h4>
-          <div class="stats"><span><b>300</b>participants</span></div>
-          <p>Le grand rendez-vous annuel de l’école. J’ai participé à son organisation, de la préparation jusqu’au jour J.</p>
-          <h4>Ma contribution</h4>
-          <ul>
-            <li>Aide au choix du lieu, de la date et du programme</li>
-            <li>Gestion des inscriptions</li>
-            <li>Présence et soutien à l’organisation le jour J</li>
-          </ul>
-        </div>
-        <figure class="shot nat"><button type="button" data-cap="Animation musicale pendant le gala Astonfly"><img src="images/photo-5.jpg" width="1179" height="775" loading="lazy" decoding="async" alt="Saxophoniste sur scène au gala Astonfly"><span class="zoom">Agrandir</span></button></figure>
-      </div>
-    </article>
-  </div>
-</section>
+    </section>
+  </main>
 
-<!-- ================= PROJETS EFAP ================= -->
-<section class="block" id="projets-efap">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">04 · En école</p><h2>Projets EFAP</h2></div>
-      <p>Des projets menés pendant ma formation à l’EFAP, entre marketing, contenu vidéo et design d’interface.</p>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__sign">Clara Joly</p>
+      <p class="mono footer__meta">© 2026 · Portfolio · Paris</p>
+      <nav class="footer__nav" aria-label="Liens de pied de page" data-i18n-attr="aria-label:footer.aria">
+        <a href="mentions-legales.html" data-i18n="footer.legal">Mentions légales</a>
+        <a href="#top" data-i18n="footer.top">Retour en haut ↑</a>
+      </nav>
     </div>
+  </footer>
 
-    <article class="project">
-      <div class="p-head">
-        <span class="p-num">01</span>
-        <div class="p-title"><span class="tag">EFAP · Marketing &amp; brand content</span><h3>Mail d’invitation vidéo pour Be Nuts</h3></div>
-        <a class="btn btn-ink" href="https://youtu.be/rs_axSPut1k" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Regarder</a>
-      </div>
-      <div class="p-body">
-        <figure class="shot tall"><button type="button" data-cap="Affiche d’invitation « Le casse du siècle » pour Be Nuts"><img src="images/photo-6.jpg" width="700" height="990" loading="lazy" decoding="async" alt="Affiche d'invitation Be Nuts, Le casse du siècle"><span class="zoom">Agrandir</span></button></figure>
-        <div class="p-text">
-          <h4>Le brief</h4>
-          <p>Imaginer un mail d’invitation pour la marque Be Nuts. Plutôt qu’un mail classique, j’ai proposé une version plus visuelle et originale, sous forme de vidéo.</p>
-          <p><strong>J’ai porté la vidéo de A à Z : c’est moi que l’on voit à l’écran, et j’en ai assuré toute la production.</strong></p>
-          <h4>Ce que j’ai réalisé</h4>
-          <ul>
-            <li>Écriture du scénario</li>
-            <li>Création de l’affiche d’invitation « Le casse du siècle »</li>
-            <li>Tournage et montage de la vidéo</li>
-            <li>Un concept immersif inspiré de l’escape game pour transformer une invitation en expérience</li>
-          </ul>
-        </div>
-      </div>
-    </article>
+  <!-- Pastille « Disponible » -->
+  <a class="avail" href="#contact"><span class="avail__dot" aria-hidden="true"></span><span class="avail__long" data-i18n="avail">Disponible · Alternance jusqu’en sept. 2028</span><span class="avail__short" data-i18n="avail.short">Disponible</span></a>
 
-    <article class="project">
-      <div class="p-head">
-        <span class="p-num">02</span>
-        <div class="p-title"><span class="tag">EFAP · UI/UX</span><h3>Refonte de la page « Escort Boys » sur Prime Video</h3></div>
-      </div>
-      <div class="p-body">
-        <div class="p-text">
-          <h4>Le projet</h4>
-          <p>Audit et refonte UI/UX de la page de la série « Escort Boys » sur Amazon Prime Video, en trois étapes : wireframes papier, analyse de la version actuelle, puis maquette d’amélioration sur Figma.</p>
-        </div>
-        <div class="p-text">
-          <h4>La démarche</h4>
-          <ul>
-            <li>Identification des points de friction de l’interface existante</li>
-            <li>Idées d’amélioration posées à la main en wireframes</li>
-            <li>Maquette détaillée sur Figma, avec une navigation et une hiérarchie visuelle repensées</li>
-          </ul>
-        </div>
-        <figure class="shot full contain"><button type="button" data-cap="Étape 1 · Wireframes papier"><img src="images/photo-7.jpg" width="1800" height="1007" loading="lazy" decoding="async" alt="Wireframes papier de la page Escort Boys"><span class="zoom">Agrandir</span></button><figcaption>Étape 1 · Wireframes papier</figcaption></figure>
-        <figure class="shot full contain"><button type="button" data-cap="Étape 2 · La page actuelle sur Prime Video"><img src="images/photo-8.jpg" width="1210" height="1042" loading="lazy" decoding="async" alt="Captures de la page Escort Boys actuelle sur Amazon Prime Video"><span class="zoom">Agrandir</span></button><figcaption>Étape 2 · La page actuelle sur Prime Video</figcaption></figure>
-        <figure class="shot full contain"><button type="button" data-cap="Étape 3 · Maquette d’amélioration sur Figma"><img src="images/photo-9.jpg" width="1800" height="1015" loading="lazy" decoding="async" alt="Maquette d'amélioration UI/UX réalisée sur Figma"><span class="zoom">Agrandir</span></button><figcaption>Étape 3 · Maquette d’amélioration sur Figma</figcaption></figure>
-      </div>
-    </article>
+  <!-- Flèche de retour en haut (le cercle se remplit au fil de la page) -->
+  <a class="to-top" href="#top" aria-label="Retour en haut de la page" data-i18n-attr="aria-label:totop.aria">
+    <svg class="to-top__ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="to-top__track" cx="32" cy="32" r="30"/><circle class="to-top__fill" cx="32" cy="32" r="30"/></svg>
+    <svg class="to-top__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+  </a>
 
-    <article class="project">
-      <div class="p-head">
-        <span class="p-num">03</span>
-        <div class="p-title"><span class="tag">EFAP · Motion design</span><h3>CV vidéo en motion design</h3></div>
-        <a class="btn btn-ink" href="https://youtu.be/OBAAsRB5wyw" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Regarder</a>
+  <!-- Étude de cas (s'ouvre au clic sur un billet) -->
+  <div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden>
+    <div class="case__panel">
+      <div class="case__top">
+        <p class="mono case__crumb"><span data-i18n="case.crumb">Les dossiers</span> · <span class="case__index">01</span></p>
+        <button class="case__close btn btn--ghost btn--sm" type="button"><span data-i18n="case.close">Fermer</span> <span aria-hidden="true">✕</span></button>
       </div>
-      <div class="p-body">
-        <div class="p-text">
-          <h4>Le projet</h4>
-          <p>Un CV vidéo animé pour présenter mon parcours et mes compétences de façon dynamique et visuelle, en alternative au CV papier.</p>
-          <h4>Ce que j’ai réalisé</h4>
-          <ul>
-            <li>Écriture du script</li>
-            <li>Conception graphique des animations</li>
-            <li>Montage sur logiciel de motion design</li>
-          </ul>
-        </div>
-        <figure class="shot nat"><button type="button" data-cap="Visuel du CV vidéo"><img src="images/photo-10.jpg" width="1800" height="1350" loading="lazy" decoding="async" alt="Clara Joly devant un avion Astonfly"><span class="zoom">Agrandir</span></button></figure>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ================= COMPÉTENCES ================= -->
-<section class="block band" id="competences">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">05 · Savoir-faire</p><h2>Compétences</h2></div>
-      <p>Ce que je mets en pratique au quotidien, du marketing digital au terrain événementiel.</p>
-    </div>
-    <div class="skill-tabs" role="tablist" aria-label="Catégories de compétences">
-      <button type="button" role="tab" aria-selected="true" data-tab="0">Marketing</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="1">Outils</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="2">Événementiel</button>
-    </div>
-    <div class="skills" data-tab="0">
-      <div class="skill-col">
-        <h3>Marketing &amp; communication</h3>
-        <div class="skill"><b>Création de contenus</b><p>Vidéos pour les réseaux sociaux, affiches et visuels, CV vidéo en motion design, invitation vidéo pour Be Nuts.</p></div>
-        <div class="skill"><b>Stratégie de communication</b><p>Formats et calendriers de publication pensés en lien avec les objectifs de l’école.</p></div>
-        <div class="skill"><b>Community management &amp; réseaux sociaux</b><p>Gestion de comptes, création de contenus photo et vidéo, animation de la communauté des élèves et Alumni.</p></div>
-        <div class="skill"><b>Gestion de projet digital</b><p>Refonte de plateforme et UX : pilotage de la refonte d’Astonjob, refonte UI/UX d’une page Prime Video.</p></div>
-      </div>
-      <div class="skill-col">
-        <h3>Outils</h3>
-        <div class="skill"><b>Suite Adobe</b><p>Création d’affiches, de visuels et montage vidéo.</p>
-          <div class="logos"><i>Photoshop</i><i>Illustrator</i><i>InDesign</i><i>Premiere Pro</i></div></div>
-        <div class="skill"><b>Design &amp; organisation</b><p>Création de visuels, maquettes d’interface et organisation de projets.</p>
-          <div class="logos"><i>Canva</i><i>Figma</i><i>Notion</i></div></div>
-        <div class="skill"><b>Outils d’IA</b><p>Génération de contenu et retouche d’images.</p></div>
-        <div class="skill"><b>Pack Office</b><p>Rédaction de documents et supports de présentation.</p>
-          <div class="logos"><i>Word</i><i>PowerPoint</i></div></div>
-        <div class="skill"><b>Permis B</b><p>Mobile pour les déplacements professionnels.</p></div>
-      </div>      <div class="skill-col">
-        <h3>Événementiel</h3>
-        <div class="skill"><b>Organisation d’événements</b><p>Cérémonies de remise des ailes, remises des diplômes, gala annuel, afterworks et masterclasses chez Astonfly ; salons et portes ouvertes chez Clair Group.</p></div>
-        <div class="skill"><b>Coordination de prestataires</b><p>Recherche de lieux, consultation des prestataires et suivi jusqu’au jour J.</p></div>
-        <div class="skill"><b>Gestion logistique</b><p>Préparation des espaces, protocole, accueil des invités et organisation des 4 rentrées annuelles.</p></div>
-      </div>
-
+      <div class="case__content"></div>
     </div>
   </div>
-</section>
 
-<!-- ================= FORMATION ================= -->
-<section class="block" id="formation">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">06 · Études</p><h2>Formation</h2></div>
-    </div>
-    <div class="edu">
-      <div class="edu-row now"><span class="yr">2023 – Actuel</span><div><h3>EFAP Paris 14ᵉ</h3><p>École de Communication · Master en cours</p></div><span class="lvl">4ᵉ année</span></div>
-      <div class="edu-row"><span class="yr">2022 – 2023</span><div><h3>Université Paris Cité</h3><p>Licence Sciences Économiques et Sociales</p></div><span class="lvl">1ʳᵉ année</span></div>
-      <div class="edu-row"><span class="yr">2019 – 2022</span><div><h3>Lycée Alexandre Dumas, Saint-Cloud</h3><p>Baccalauréat général</p></div><span class="lvl">Mention Assez Bien</span></div>
-      <div class="edu-row"><span class="yr">2015 – 2019</span><div><h3>Collège Henri Bergson, Garches</h3><p>Brevet des collèges</p></div><span class="lvl">Mention Bien</span></div>
-    </div>
-  </div>
-</section>
+  <!-- Grand rideau des transitions (ouverture des dossiers, changement de langue) -->
+  <div class="wipe" aria-hidden="true"><span class="wipe__num"></span><span class="wipe__title"></span></div>
 
-<!-- ================= LANGUES / INTÉRÊTS ================= -->
-<section class="block" id="langues">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><p class="eyebrow">07 · Profil</p><h2>Langues &amp; intérêts</h2></div>
-    </div>
-    <div class="two">
-      <div class="panel rose">
-        <h3>Langues</h3>
-        <div class="lang"><div class="lang-top"><span>Français</span><span>Langue maternelle</span></div><div class="bar"><i style="width:100%"></i></div></div>
-        <div class="lang"><div class="lang-top"><span>Anglais</span><span>B2 – C1</span></div><div class="bar"><i style="width:78%"></i></div><small>Certification Cambridge niveau B2 (2022)</small></div>
-        <div class="lang"><div class="lang-top"><span>Espagnol</span><span>A2</span></div><div class="bar"><i style="width:34%"></i></div></div>
-      </div>
-      <div class="panel ink">
-        <h3>Centres d’intérêt</h3>
-        <div class="ints">
-          <div class="int"><span class="int-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span><span class="int-name">Voyages</span></div>
-          <div class="int"><span class="int-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span><span class="int-name">Photographie</span></div>
-          <div class="int"><span class="int-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="int-name">Musique</span></div>
-          <div class="int"><span class="int-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg></span><span class="int-name">Mode</span></div>
-          <div class="int"><span class="int-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17v4M17 19h4"/></svg></span><span class="int-name">Cosmétique</span></div>
-          <div class="int"><span class="int-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg></span><span class="int-name">Sport</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
+  <div class="toast" role="status" aria-live="polite"></div>
 
-<!-- ================= CONTACT ================= -->
-<footer class="contact" id="contact">
-  <div class="wrap">
-    <p class="eyebrow">08 · Contact</p>
-    <p class="lead">Vous cherchez une alternante motivée en marketing et communication ?<br>Je serai ravie d’échanger avec vous.</p>
-    <div class="contact-grid">
-      <div>
-        <p class="name">Clara</p>
-        <div class="coords">
-          <a href="tel:+33761497505"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>07 61 49 75 05</a>
-          <a href="mailto:cjoly9@icloud.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>cjoly9@icloud.com</a>
-          <a href="https://www.linkedin.com/in/clara-joly-" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>linkedin.com/in/clara-joly-</a>
-        </div>
-        <a class="btn btn-ink cv-btn" href="CV-Clara-Joly.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger mon CV</a>
-      </div>
-      <div class="school">
-        <b>4A EFAP</b>
-        <span>214 boulevard Raspail<br>75014 Paris</span>
-      </div>
-    </div>
-    <div class="legal"><span>© 2026 Clara Joly · Portfolio</span><a data-go="sommaire" role="link" tabindex="0">Retour au sommaire ↑</a></div>
-  </div>
-</footer>
-
-<a class="to-top" id="to-top" hidden data-go="sommaire" role="link" tabindex="0" aria-label="Retour au sommaire"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg><span>Sommaire</span></a>
-
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Image agrandie">
-  <button class="lb-close" id="lb-close" type="button" aria-label="Fermer">×</button>
-  <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="Photo précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <img id="lb-img" alt="">
-  <div><p id="lb-cap"></p><p class="lb-count" id="lb-count"></p></div>
-  <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="Photo suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-</div>
-
-<script>
-(function(){
-  var lb=document.getElementById('lb'),img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),closeBtn=document.getElementById('lb-close'),last=null;
-  var shots=[].slice.call(document.querySelectorAll('.shot button')),cur=0,count=document.getElementById('lb-count');
-  function show(i){
-    cur=(i+shots.length)%shots.length;var bt=shots[cur],im=bt.querySelector('img');
-    img.src=im.currentSrc||im.src;img.alt=im.alt;cap.textContent=bt.getAttribute('data-cap')||im.alt;
-    count.textContent=(cur+1)+' / '+shots.length;
-  }
-  shots.forEach(function(bt,i){
-    bt.addEventListener('click',function(){last=bt;show(i);lb.hidden=false;document.body.style.overflow='hidden';closeBtn.focus();});
-  });
-  document.getElementById('lb-prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
-  document.getElementById('lb-next').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
-  document.addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
-  var tx=null;
-  lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
-  lb.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));tx=null;});
-  function close(){lb.hidden=true;document.body.style.overflow='';if(last)last.focus();}
-  closeBtn.addEventListener('click',close);
-  lb.addEventListener('click',function(e){if(e.target===lb)close();});
-  var tt=document.getElementById('to-top'),som=document.getElementById('sommaire');
-  function upd(){tt.hidden=window.scrollY<som.offsetTop+som.offsetHeight-80;}
-  window.addEventListener('scroll',upd,{passive:true});upd();
-  function go(id){
-    var t=id==='top'?null:document.getElementById(id);
-    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(t){t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});}
-    else{window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});}
-  }
-  document.addEventListener('click',function(e){
-    var l=e.target.closest('[data-go]');if(!l)return;
-    e.preventDefault();go(l.getAttribute('data-go'));
-  });
-  document.addEventListener('keydown',function(e){
-    var l=e.target.closest&&e.target.closest('[data-go]');
-    if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(l.getAttribute('data-go'));}
-  });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close();});
-  var navLinks=[].slice.call(document.querySelectorAll('.nav ul [data-go]'));
-  var secs=navLinks.map(function(l){return document.getElementById(l.getAttribute('data-go'));});
-  function act(){
-    var y=140,idx=-1;
-    secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)idx=i;});
-    var c=document.getElementById('contact');if(c&&c.getBoundingClientRect().top<innerHeight*0.5)idx=-1;
-    navLinks.forEach(function(l,i){l.classList.toggle('active',i===idx);});
-    var nv=document.querySelector('.nav nav');
-    if(idx>=0&&nv&&nv.scrollWidth>nv.clientWidth&&act.last!==idx){
-      var l=navLinks[idx];nv.scrollTo({left:l.offsetLeft-(nv.clientWidth-l.offsetWidth)/2,behavior:'smooth'});
-    }
-    act.last=idx;
-  }
-  window.addEventListener('scroll',act,{passive:true});act();
-  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var els=[].slice.call(document.querySelectorAll('.sec-head,.exp-feature,.exp,.project,.skill-col,.edu-row,.panel,.about-text,.toc ol'));
-    var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}});},{rootMargin:'0px 0px -8% 0px'});
-    els.forEach(function(el){if(el.getBoundingClientRect().top>innerHeight*0.92){el.classList.add('rv');io.observe(el);}});
-  }
-  var sk=document.querySelector('.skills');
-  document.querySelectorAll('.skill-tabs button').forEach(function(bt){
-    bt.addEventListener('click',function(){
-      sk.setAttribute('data-tab',bt.getAttribute('data-tab'));
-      document.querySelectorAll('.skill-tabs button').forEach(function(o){o.setAttribute('aria-selected',o===bt?'true':'false');});
-    });
-  });
-  var nav=document.querySelector('.nav'),bg=document.getElementById('burger');
-  function setMenu(o){nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o?'true':'false');bg.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');}
-  bg.addEventListener('click',function(){setMenu(!nav.classList.contains('open'));});
-  nav.querySelectorAll('nav [data-go]').forEach(function(l){l.addEventListener('click',function(){setMenu(false);});});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
-  document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!nav.contains(e.target))setMenu(false);});
-})();
-</script>
-
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script defer src="assets/js/content.js"></script>
+  <script defer src="assets/js/main.js"></script>
 </body>
 </html>
