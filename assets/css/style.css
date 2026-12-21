@@ -921,6 +921,12 @@ html.menu-open .to-top, html.menu-open .avail { visibility: hidden; opacity: 0; 
 /* --- Nom en 3D : les lettres basculent à l'arrivée et réagissent au survol --- */
 .masthead__word { overflow: visible; padding: 0; margin: 0; perspective: 900px; }
 .masthead .char { display: inline-block; transform-origin: 50% 100%; transition: color .35s; }
+/* La case de chaque lettre englobe tout ce qui dépasse (la courbe du J, la queue du y, le haut du l).
+   Sans ça, Safari (iPhone, Mac) coupe ces morceaux quand les lettres sont animées.
+   Les marges négatives compensent : la mise en page reste exactement la même. */
+.masthead .char { padding: .16em .06em .3em; margin: -.16em -.06em -.3em; }
+/* Une fois le nom arrivé, plus de perspective : les lettres redeviennent du texte normal */
+.masthead.is-settled .masthead__word { perspective: none; }
 .masthead .char.is-hot { color: var(--cherry); }
 
 /* --- Texte qui « roule » au survol (liens du menu, boutons) --- */
