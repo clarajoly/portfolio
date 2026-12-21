@@ -383,7 +383,8 @@ html[lang="en"] .lang-toggle [data-lang="en"] { background: var(--ink); color: v
   .hero__dateline-status { display: inline-flex; }
   .masthead { grid-column: 1; grid-row: auto; white-space: normal; font-size: clamp(4rem, 35vw, 14rem); line-height: .76; margin-top: .14em; }
   .masthead__word { display: block; }
-  .hero__stage { grid-column: 1; grid-row: auto; margin: -17vw 0 0; }
+  /* La photo remonte juste assez pour effleurer le bas de « Joly », sans cacher le nom */
+  .hero__stage { grid-column: 1; grid-row: auto; margin: -4vw 0 0; }
   .hero__portrait { height: auto; width: min(62vw, 400px); border-radius: 0 0 22px 22px; }
   .hero__figure { --arch: 50% 50% 22px 22px / 40.5% 40.5% 22px 22px; }
   .hero__figure::after { bottom: 16px; height: 74%; border-bottom: 1px solid color-mix(in srgb, var(--cherry) 75%, transparent); }
