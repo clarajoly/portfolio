@@ -52,7 +52,7 @@ window.CJ = {
         cat: 'Événement · Astonfly',
         title: 'Remise des ailes et des diplômes',
         summary: 'Une cérémonie organisée 4 fois par an, où les élèves pilotes reçoivent leurs ailes et leurs diplômes. J’en gère l’organisation de A à Z.',
-        context: 'Chaque cérémonie réunit environ 100 participants autour des élèves pilotes. Je la pilote de bout en bout, de l’envoi des invitations jusqu’à la coordination du jour J.',
+        context: 'Chaque cérémonie réunit environ 100 participants autour des élèves pilotes. J’en ai déjà organisé deux depuis août 2026, de l’envoi des invitations jusqu’à la coordination du jour J.',
         contribution: [
           'Envoi des invitations et suivi de la liste des invités',
           'Réservation et préparation de la salle',
@@ -67,7 +67,7 @@ window.CJ = {
         cat: 'Event · Astonfly',
         title: 'Wings & graduation ceremony',
         summary: 'A ceremony held four times a year, where student pilots receive their wings and their diplomas. I handle the whole organisation, from A to Z.',
-        context: 'Each ceremony brings together around 100 guests around the student pilots. I run it end to end, from sending the invitations to coordinating the big day.',
+        context: 'Each ceremony brings together around 100 guests around the student pilots. I’ve already organised two since August 2026, from sending the invitations to coordinating the big day.',
         contribution: [
           'Sending invitations and managing the guest list',
           'Booking and preparing the venue',
@@ -148,27 +148,29 @@ window.CJ = {
         cat: 'Digital & UX · Astonfly',
         title: 'Refonte Astonjob',
         summary: 'Je pilote la refonte d’Astonjob, la plateforme carrière dédiée aux pilotes et aux Alumni d’Astonfly, et j’en assure la gestion au quotidien.',
-        context: 'Astonjob est la plateforme carrière des pilotes et des Alumni d’Astonfly. En plus de sa refonte, j’en assure la gestion quotidienne : réflexion sur l’expérience utilisateur, mise à jour des contenus et suivi de la plateforme.',
+        context: 'Astonjob est la plateforme carrière des pilotes et des Alumni d’Astonfly. Elle n’avait pas évolué depuis 2 à 3 ans : j’ai demandé sa refonte et expliqué nos besoins à l’équipe d’AlumnForce, notre prestataire. L’objectif : un site relié à celui d’Astonfly, plus simple pour les élèves et plus dynamique. En parallèle, j’en assure la gestion quotidienne.',
         contribution: [
-          'Pilotage de la refonte',
+          'Refonte lancée à mon initiative',
+          'Besoins cadrés avec AlumnForce, le prestataire',
           'Réflexion sur l’expérience utilisateur',
           'Mise à jour des contenus',
           'Suivi et gestion quotidienne de la plateforme'
         ],
-        facts: [['Cadre', 'Alternance chez Astonfly'], ['Utilisateurs', 'Pilotes et Alumni d’Astonfly'], ['Type', 'Projet digital & UX']]
+        facts: [['Cadre', 'Alternance chez Astonfly'], ['Utilisateurs', 'Pilotes et Alumni d’Astonfly'], ['Prestataire', 'AlumnForce'], ['Type', 'Projet digital & UX']]
       },
       en: {
         cat: 'Digital & UX · Astonfly',
         title: 'Astonjob redesign',
         summary: 'I’m leading the redesign of Astonjob, the careers platform for Astonfly pilots and alumni, and I manage it day to day.',
-        context: 'Astonjob is the careers platform for Astonfly pilots and alumni. Alongside its redesign, I handle its day-to-day management: user-experience thinking, content updates and platform monitoring.',
+        context: 'Astonjob is the careers platform for Astonfly pilots and alumni. It hadn’t changed for two to three years, so I asked for a redesign and explained our needs to the team at AlumnForce, our provider. The goal: a site that connects with Astonfly’s own website, is simpler for students and feels more dynamic. Alongside this, I handle its day-to-day management.',
         contribution: [
-          'Leading the redesign',
+          'Initiating the redesign',
+          'Defining our needs with AlumnForce, the provider',
           'User-experience thinking',
           'Content updates',
           'Day-to-day platform management'
         ],
-        facts: [['Setting', 'Work-study at Astonfly'], ['Users', 'Astonfly pilots and alumni'], ['Type', 'Digital & UX project']]
+        facts: [['Setting', 'Work-study at Astonfly'], ['Users', 'Astonfly pilots and alumni'], ['Provider', 'AlumnForce'], ['Type', 'Digital & UX project']]
       }
     },
 
@@ -438,7 +440,7 @@ window.CJ = {
     'xp4.m2': 'Helping organise a video shoot and assisting on set.',
 
     'xp5.date': 'April — May 2024',
-    'xp5.sum': 'A first communications role, between social media management and graphic design.',
+    'xp5.sum': 'A first communications role, in real estate, between social media management and graphic design.',
     'xp5.m1t': 'Social media management',
     'xp5.m1': 'Creating and publishing content on the company’s social channels.',
     'xp5.m2t': 'Poster design',
