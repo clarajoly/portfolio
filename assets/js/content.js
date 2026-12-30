@@ -18,27 +18,25 @@ window.CJ = {
       fr: {
         cat: 'Événement · Projet phare',
         title: 'Gala annuel Astonfly',
-        summary: 'Le grand rendez-vous annuel de l’école, avec 300 participants. J’ai participé à son organisation, de la préparation jusqu’au jour J.',
-        context: 'Pendant mon stage chez Clair Group, j’ai participé à l’organisation du gala annuel d’Astonfly, le temps fort de l’année pour l’école. Aujourd’hui, en alternance chez Astonfly, j’organise le gala, du choix du lieu jusqu’à la gestion des inscriptions.',
+        summary: 'Le grand rendez-vous annuel de l’école, avec 300 participants. J’organise actuellement l’édition de juin 2027.',
+        context: 'Pendant mon stage chez Clair Group, j’ai commencé à préparer le gala 2025 d’Astonfly, le temps fort de l’année pour l’école ; mon stage s’est terminé avant le jour J. Aujourd’hui, en alternance chez Astonfly, j’organise l’édition de juin 2027, du choix du lieu jusqu’à la gestion des inscriptions.',
         contribution: [
-          'Aide au choix du lieu, de la date et du programme',
-          'Gestion des inscriptions',
-          'Présence et soutien à l’organisation le jour J'
+          'Gala 2025, en stage : aide au choix du lieu, de la date et du programme',
+          'Gala de juin 2027, en alternance : organisation en cours, du choix du lieu à la gestion des inscriptions'
         ],
-        facts: [['Cadre', 'Stage chez Clair Group, pour Astonfly'], ['Participants', '300'], ['Rendez-vous', 'Chaque année'], ['Édition', '2025']],
+        facts: [['Cadre', 'Stage chez Clair Group, puis alternance chez Astonfly'], ['Participants', '300'], ['En préparation', 'Édition de juin 2027'], ['Photo et vidéo', 'Édition 2025']],
         alt: 'Saxophoniste sur scène au gala Astonfly 2025'
       },
       en: {
         cat: 'Event · Featured project',
         title: 'Astonfly annual gala',
-        summary: 'The school’s big annual event, with 300 guests. I helped organise it, from preparation to the big night.',
-        context: 'During my internship at Clair Group, I helped organise Astonfly’s annual gala, the highlight of the school year. Now, on my work-study contract at Astonfly, I organise the gala, from choosing the venue to managing registrations.',
+        summary: 'The school’s big annual event, with 300 guests. I’m currently organising the June 2027 edition.',
+        context: 'During my internship at Clair Group, I started preparing Astonfly’s 2025 gala, the highlight of the school year; my internship ended before the big night. Now, on my work-study contract at Astonfly, I’m organising the June 2027 edition, from choosing the venue to managing registrations.',
         contribution: [
-          'Helping choose the venue, date and programme',
-          'Managing registrations',
-          'On-site support on the day'
+          '2025 gala, as an intern: helping choose the venue, date and programme',
+          'June 2027 gala, on my work-study contract: organising it now, from choosing the venue to managing registrations'
         ],
-        facts: [['Setting', 'Internship at Clair Group, for Astonfly'], ['Guests', '300'], ['Frequency', 'Every year'], ['Edition', '2025']],
+        facts: [['Setting', 'Internship at Clair Group, then work-study at Astonfly'], ['Guests', '300'], ['In preparation', 'June 2027 edition'], ['Photo and video', '2025 edition']],
         alt: 'Saxophonist on stage at the 2025 Astonfly gala'
       }
     },
@@ -405,7 +403,7 @@ window.CJ = {
     'xp1.m2t': 'Wings & graduation ceremony, 4 times a year',
     'xp1.m2': 'Running the ceremony end to end, from sending the invitations to coordinating the big day.',
     'xp1.m3t': 'Annual gala',
-    'xp1.m3': 'Organising the annual gala, from choosing the venue to managing registrations.',
+    'xp1.m3': 'Organising the June 2027 edition, from choosing the venue to managing registrations.',
     'xp1.m4t': 'Student intakes, 4 a year',
     'xp1.m4': 'Welcome, communications, induction week and logistics. The September intake, the biggest, welcomes 60 students.',
     'xp1.m5t': 'Student life',
@@ -478,9 +476,9 @@ window.CJ = {
     't.peryear': 'a year',
     't.digital': 'digital project',
     't.gala.alt': 'Saxophonist on stage at the 2025 Astonfly gala',
-    't.gala.cat': 'Event · Clair Group for Astonfly',
+    't.gala.cat': 'Event · Astonfly',
     't.gala.title': 'Astonfly annual gala',
-    't.gala.text': 'The school’s big annual event: 300 guests, and an event I helped organise from preparation to the big night.',
+    't.gala.text': 'The school’s big annual event, with 300 guests. I’m organising the June 2027 edition, after starting work on the 2025 one as an intern.',
     't.ailes.alt': 'A tray of golden pilot wings ready to be presented, with the student pilots lined up behind',
     't.ailes.cat': 'Event · Astonfly',
     't.ailes.title': 'Wings & graduation ceremony',
